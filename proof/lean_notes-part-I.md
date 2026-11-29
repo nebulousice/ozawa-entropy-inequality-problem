@@ -1,4 +1,4 @@
-# Lean notes: ozawa-entropy-variation, OZ-1 (stage 7, Formaliser run 2026-11-27)
+# Lean notes: OZ-1 (formalization run of 2026-11-27)
 
 Toolchain: Lean 4.37.0-rc1, Mathlib rev 8ec7bd8e5f837ab7e335374928e18341c4e9f385 (`lean/lake-manifest.json`).
 Check: `bash scripts/lean_check.sh Ozawa`. Result of this run: see "Build" at the end.

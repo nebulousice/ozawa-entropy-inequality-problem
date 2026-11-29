@@ -1,6 +1,6 @@
 # Reproducing the combined paper on Ozawa's questions (5)(i) and (5)(ii)
 
-All commands run from the root of this folder (`results/ozawa-entropy-inequality-problem/`) in a POSIX shell (Git Bash on Windows was used). Nothing here downloads anything except the optional Mathlib cache step of section 3, which you run yourself.
+All commands run from the root of this folder in a POSIX shell (Git Bash on Windows was used). Nothing here downloads anything except the optional Mathlib cache step of section 3, which you run yourself.
 
 ## 0. Versions used
 
@@ -38,7 +38,7 @@ diff <(body out-i/W10.new)    <(body part-i/cert/W10-20261128/W10.out)
 diff <(body out-i/W10_x.new)  <(body part-i/cert/W10-20261128/W10_x.out)
 ```
 
-Expected: no diff output, and these PASS lines (verbatim):
+Expected: no diff output, and these PASS lines (verbatim). The four archived outputs are omitted from the public copy of this folder (their SHA-256 are listed in `README.md`); with the public copy, check the PASS lines alone:
 
 ```
 PASS: OZ-1 primary certificate (Arb). Literal inequality violated for m = 4..7 (natural log)
@@ -53,7 +53,7 @@ PASS: W10 cross-check (pure Fraction; exact power comparison and series enclosur
 
 ("(L)" is the literal inequality of (5)(i); "the corrected form" is the other reading; W10a–c are the base-10 instances of the paper.)
 
-Runtimes: archived run 2026-11-27 (fresh clone): 27.74 s and 449.63 s; reruns 2026-11-28 (`part-i/cert/rerun/*/`): 1.5–2.0 s each; W10 2026-11-28: 3.19 s and 2.69 s. Rerun from this folder on 2026-11-29 (`reruns/20261129T031245Z/p1/`): 3 s, 1 s, 2 s, 2 s; all four bodies identical to the archive.
+Runtimes: archived run 2026-11-27 (fresh clone): 27.74 s and 449.63 s; reruns 2026-11-28 (`part-i/cert/rerun/*/`): 1.5–2.0 s each; W10 2026-11-28: 3.19 s and 2.69 s. Rerun from this folder on 2026-11-29 (`reruns/20261129T031245Z/p1/`, omitted from the public copy): 3 s, 1 s, 2 s, 2 s; all four bodies identical to the archive.
 
 ## 2. Certificates for question (5)(ii)
 
@@ -138,8 +138,8 @@ The standalone `lean/` folder was **not** built in this folder (Mathlib's compil
 tectonic -X compile paper.tex        # or: latexmk -pdf paper.tex (not tested here)
 ```
 
-Build of 2026-11-29 (with the stage-10 audit fixes, the DOI line, the approved credit lines and the outside-model cross-check fix) with Tectonic 0.17.0: `paper.pdf`, 81 pages; no errors, no undefined references or citations, no overfull boxes; the only warnings are 83 underfull-box notes. SHA-256 of the final files: see `ZENODO_NOTES.md`.
+Build of 2026-11-29 (after the pre-release audit fixes, the DOI line, the credit lines, the outside-model cross-check fix and a revision of the wording of the abstract, the introduction, the review record and the credit lines, with one added sentence in the computer-verification section on the outputs omitted from the public copy) with Tectonic 0.17.0: `paper.pdf`, 81 pages, 718,256 bytes; no errors, no undefined references or citations, no overfull boxes; the only warnings are 83 underfull-box notes. SHA-256 (`paper.tex` with LF line ends): `paper.tex` `998d3c3e70a9e11a26c25fa8bcf9c1196aa1d50f5562336318a17ab518e7c7e5`, `paper.pdf` `badebddf78a54b8dd4c741d056f6c9aa990c056a58e560b3a9205f8c11a31301`.
 
 ## 5. Provenance
 
-Proof packages: `proof/PROOF-part-I.md` (synced 2026-11-29, commit bd6c346), `proof/PROOF-part-II.md` (version 1, synced commit 3204b80). Review passes: (5)(i) round 10 at commit 2bd228c (fixes verified at c80d61e); (5)(ii) round 6 at commit 7b5a4e6 (fixes verified at e92a1fd).
+Proof packages: `proof/PROOF-part-I.md` (synced 2026-11-29, commit bd6c346), `proof/PROOF-part-II.md` (version 1, synced commit 3204b80). In the public copy of this folder, these two files, the two `CERT.md` files and the two Lean notes are edited for wording only (no mathematical change); the reviewed versions are archived privately. Review passes: (5)(i) round 10 at commit 2bd228c (fixes verified at c80d61e); (5)(ii) round 6 at commit 7b5a4e6 (fixes verified at e92a1fd).
