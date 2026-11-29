@@ -138,7 +138,7 @@ The standalone `lean/` folder was **not** built in this folder (Mathlib's compil
 tectonic -X compile paper.tex        # or: latexmk -pdf paper.tex (not tested here)
 ```
 
-Build of 2026-11-29 (with the stage-10 audit fixes, the DOI line and the approved credit lines) with Tectonic 0.17.0: `paper.pdf`, 81 pages; no errors, no undefined references or citations, no overfull boxes; the only warnings are 83 underfull-box notes. SHA-256 of the final files: see `ZENODO_NOTES.md`.
+Build of 2026-11-29 (with the stage-10 audit fixes, the DOI line, the approved credit lines and the outside-model cross-check fix) with Tectonic 0.17.0: `paper.pdf`, 81 pages; no errors, no undefined references or citations, no overfull boxes; the only warnings are 83 underfull-box notes. SHA-256 of the final files: see `ZENODO_NOTES.md`.
 
 ## 5. Provenance
 
