@@ -1,0 +1,10 @@
+reproduce_n9.txt: fresh clone at 8a4ded8 (local git clone of the working repo) + oz2_n9.py, oz2_n9_x.py, run_n9.sh copied in
+date: 2026-11-28T22:55:30Z
+oz2_n9.out: body after the 8-line run header byte-identical to cert/out/oz2_n9.out
+oz2_n9_x.out: body after the 8-line run header byte-identical to cert/out/oz2_n9_x.out
+compare_n9.txt: byte-identical to cert/out/compare_n9.txt
+sha256  : 03acf8b64fa1bf3b7e412e8262b26c8fce55913d606895172f810b05f869b18f  oz2_n9.py
+sha256  : 60cd5d84ca8da81d9dbaf3953153f4ea305be7179055c3da4145865f2cb1bf09  oz2_n9_x.py
+sha256  : 9d6ba7b5b9eb5df693c90aeb7d419b95a3d90068b9ce34ff8454df1b339c1d91  run_n9.sh
+exit code oz2_n9: 0 ; wall time 25s
+exit code oz2_n9_x: 0 ; wall time 9s

@@ -1,0 +1,232 @@
+command : python oz2_n48.py
+date    : 2026-11-29T03:13:13Z
+commit  : 7cce3bf851be5bc9b270d27ca414dab728ae9f17 (cert/ has uncommitted files)
+script  : oz2_n48.py sha256 bcad43ccc4e673db940a1512946388fba8c6300687f8ed48f932a23eba128018
+python  : 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+library : python-flint 0.7.1, Arb precision 256 bits
+platform: Windows-11-10.0.26200-SP0
+
+oz2_n48.py (implementation A, python-flint 0.7.1, arb prec 256 bits)
+
+== Channel checks (Kraus form = definition on all matrix units; CP by construction)
+VALUE CH:id_M2 n=2 m=2 CP=true TP=true tauP=true unital=true
+VALUE CH:id_M1 n=1 m=1 CP=true TP=true tauP=true unital=true
+VALUE CH:repl n=2 m=2 CP=true TP=true tauP=true unital=false
+VALUE CH:Tr n=2 m=1 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:tau2 n=2 m=1 CP=true TP=false tauP=true unital=n.a.
+VALUE CH:idxtau2 n=4 m=2 CP=true TP=false tauP=true unital=n.a.
+VALUE CH:e0 n=1 m=2 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:half n=1 m=2 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:repl32 n=3 m=2 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:Tr_M2 n=2 m=1 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:Tr_M3 n=3 m=1 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:Tr_M4 n=4 m=1 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:Tr_M5 n=5 m=1 CP=true TP=true tauP=false unital=n.a.
+
+== N8: unitality of the five Part 1 maps, T(I) computed from the Kraus operators
+VALUE N8:id_M2 T(I)=[1,0;0,1]
+DECISION N8:id_M2 unital=true
+VALUE N8:id_M1 T(I)=[1]
+DECISION N8:id_M1 unital=true
+VALUE N8:repl T(I)=[2,0;0,0]
+DECISION N8:repl unital=false
+VALUE N8:Tr T(I)=n.a.
+DECISION N8:Tr unital=n.a.
+VALUE N8:tau2 T(I)=n.a.
+DECISION N8:tau2 unital=n.a.
+
+== N4: repl on M2 at phi = s I2/2, conventions B and B', all 16 labels
+VALUE N4:B:R1-ln:repl LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N4:B:R1-ln:repl fails
+VALUE N4:B:R1-log2:repl LHS=-1 G=-1*ln2 D=-3
+DECISION N4:B:R1-log2:repl fails
+VALUE N4:B:R2-ln:repl LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N4:B:R2-ln:repl fails
+VALUE N4:B:R2-log2:repl LHS=-1 G=-1*ln2 D=-3
+DECISION N4:B:R2-log2:repl fails
+VALUE N4:B:R3-ln:repl LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N4:B:R3-ln:repl fails
+VALUE N4:B:R3-log2:repl LHS=0 G=-1*ln2 D=-4
+DECISION N4:B:R3-log2:repl fails
+VALUE N4:B:R4-ln:repl LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N4:B:R4-ln:repl fails
+VALUE N4:B:R4-log2:repl LHS=0 G=-1*ln2 D=-4
+DECISION N4:B:R4-log2:repl fails
+VALUE N4:B:R5-ln:repl LHS=-3 G=-1*ln2 D=3 + -4*ln2
+DECISION N4:B:R5-ln:repl holds-strict
+VALUE N4:B:R5-log2:repl LHS=-3 G=-1*ln2 D=-1
+DECISION N4:B:R5-log2:repl fails
+VALUE N4:B:R6-ln:repl LHS=-3 G=-1*ln2 D=3 + -4*ln2
+DECISION N4:B:R6-ln:repl holds-strict
+VALUE N4:B:R6-log2:repl LHS=-3 G=-1*ln2 D=-1
+DECISION N4:B:R6-log2:repl fails
+VALUE N4:B:R7-ln:repl LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N4:B:R7-ln:repl fails
+VALUE N4:B:R7-log2:repl LHS=-1 G=-1*ln2 D=-3
+DECISION N4:B:R7-log2:repl fails
+VALUE N4:B:R8-ln:repl LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N4:B:R8-ln:repl fails
+VALUE N4:B:R8-log2:repl LHS=-1 G=-1*ln2 D=-3
+DECISION N4:B:R8-log2:repl fails
+VALUE N4:Bp:R1-ln:repl LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N4:Bp:R1-ln:repl fails
+VALUE N4:Bp:R1-log2:repl LHS=-1 G=-1*ln2 D=-3
+DECISION N4:Bp:R1-log2:repl fails
+VALUE N4:Bp:R2-ln:repl LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N4:Bp:R2-ln:repl fails
+VALUE N4:Bp:R2-log2:repl LHS=-1 G=-1*ln2 D=-3
+DECISION N4:Bp:R2-log2:repl fails
+VALUE N4:Bp:R3-ln:repl LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N4:Bp:R3-ln:repl fails
+VALUE N4:Bp:R3-log2:repl LHS=0 G=-1*ln2 D=-4
+DECISION N4:Bp:R3-log2:repl fails
+VALUE N4:Bp:R4-ln:repl LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N4:Bp:R4-ln:repl fails
+VALUE N4:Bp:R4-log2:repl LHS=0 G=-1*ln2 D=-4
+DECISION N4:Bp:R4-log2:repl fails
+VALUE N4:Bp:R5-ln:repl LHS=-3 G=-1*ln2 D=3 + -4*ln2
+DECISION N4:Bp:R5-ln:repl holds-strict
+VALUE N4:Bp:R5-log2:repl LHS=-3 G=-1*ln2 D=-1
+DECISION N4:Bp:R5-log2:repl fails
+VALUE N4:Bp:R6-ln:repl LHS=-3 G=-1*ln2 D=3 + -4*ln2
+DECISION N4:Bp:R6-ln:repl holds-strict
+VALUE N4:Bp:R6-log2:repl LHS=-3 G=-1*ln2 D=-1
+DECISION N4:Bp:R6-log2:repl fails
+VALUE N4:Bp:R7-ln:repl LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N4:Bp:R7-ln:repl fails
+VALUE N4:Bp:R7-log2:repl LHS=-1 G=-1*ln2 D=-3
+DECISION N4:Bp:R7-log2:repl fails
+VALUE N4:Bp:R8-ln:repl LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N4:Bp:R8-ln:repl fails
+VALUE N4:Bp:R8-log2:repl LHS=-1 G=-1*ln2 D=-3
+DECISION N4:Bp:R8-log2:repl fails
+
+== N5: convention B, tau-density, Tr-norm, natural log (labels R5-ln, R6-ln); and convention F, R6-ln
+VALUE N5i:B:R5-ln:tau2@I2 LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N5i:B:R5-ln:tau2@I2 fails
+VALUE N5ii:B:R5-ln:idxtau2@I4 LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N5ii:B:R5-ln:idxtau2@I4 fails
+VALUE N5i:B:R6-ln:tau2@I2 LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N5i:B:R6-ln:tau2@I2 fails
+VALUE N5ii:B:R6-ln:idxtau2@I4 LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N5ii:B:R6-ln:idxtau2@I4 fails
+VALUE N5ii:T(phi^(1/2))=[1,0;0,1]
+VALUE N5i:F:R6-ln:tau2@I2 LHS=0 G=0 D=0
+DECISION N5i:F:R6-ln:tau2@I2 holds-equal
+VALUE N5ii:F:R6-ln:idxtau2@I4 LHS=-1 G=0 D=1
+DECISION N5ii:F:R6-ln:idxtau2@I4 holds-strict
+
+== N6: T: M1 -> M2, T(1) = E00, phi = 1
+VALUE N6:Bp:R5-ln:e0@1 LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N6:Bp:R5-ln:e0@1 fails
+VALUE N6:Bp:R6-ln:e0@1 LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N6:Bp:R6-ln:e0@1 fails
+VALUE N6:F:R6-ln:e0@1 LHS=0 G=0 D=0
+DECISION N6:F:R6-ln:e0@1 holds-equal
+VALUE N6:F:R8-ln:e0@1 LHS=1/2 G=0 D=-1/2
+DECISION N6:F:R8-ln:e0@1 fails
+VALUE N6:F:R8-log2:e0@1 LHS=1/2 G=0 D=-1/2
+DECISION N6:F:R8-log2:e0@1 fails
+VALUE N6:F:R8-b=e^4:e0@1 LHS=1/2 G=0 D=-1/2
+DECISION N6:F:R8-b=e^4:e0@1 fails
+RULE N6:F:R8:e0@1 closed form D_b = 4*(0)/ln b - (1/2); LHS>0, Lstar=0<=0: D_b<0 for every b>1
+
+== N7: convention F, general base b (Proposition 7.1)
+VALUE N7i:F:R1-b=e^4:tau2@I2/2 LHS=1/2 G=-1/2*ln2 D=-1/2 + -1/2*ln2
+DECISION N7i:F:R1-b=e^4:tau2@I2/2 fails
+VALUE N7i:F:R1-ln:tau2@I2/2 LHS=1/2 G=-1/2*ln2 D=-1/2 + -2*ln2
+DECISION N7i:F:R1-ln:tau2@I2/2 fails
+VALUE N7i:F:R1-log2:tau2@I2/2 LHS=1/2 G=-1/2*ln2 D=-5/2
+DECISION N7i:F:R1-log2:tau2@I2/2 fails
+RULE N7i:F:R1:tau2@I2/2 closed form D_b = 4*(-1/2*ln2)/ln b - (1/2); LHS>0, Lstar=-4*ln2<=0: D_b<0 for every b>1
+VALUE N7ii:F:R6-ln:Tr_M2@2E00 LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N7ii:F:R6-ln:Tr_M2@2E00 fails
+VALUE N7ii:F:R6-b=2^4:Tr_M2@2E00 LHS=-1 G=-1*ln2 D=0
+DECISION N7ii:F:R6-b=2^4:Tr_M2@2E00 holds-equal
+RULE N7ii:F:R6:Tr_M2@2E00 closed form D_b = 4*(-1*ln2)/ln b - (-1); LHS<0, Lstar=4*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+VALUE N7ii:F:R6-ln:Tr_M3@3E00 LHS=-2 G=-2*ln3 D=2 + -8*ln3
+DECISION N7ii:F:R6-ln:Tr_M3@3E00 fails
+VALUE N7ii:F:R6-b=3^4:Tr_M3@3E00 LHS=-2 G=-2*ln3 D=0
+DECISION N7ii:F:R6-b=3^4:Tr_M3@3E00 holds-equal
+RULE N7ii:F:R6:Tr_M3@3E00 closed form D_b = 4*(-2*ln3)/ln b - (-2); LHS<0, Lstar=4*ln3>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+VALUE N7ii:F:R6-ln:Tr_M4@4E00 LHS=-3 G=-6*ln2 D=3 + -24*ln2
+DECISION N7ii:F:R6-ln:Tr_M4@4E00 fails
+VALUE N7ii:F:R6-b=4^4:Tr_M4@4E00 LHS=-3 G=-6*ln2 D=0
+DECISION N7ii:F:R6-b=4^4:Tr_M4@4E00 holds-equal
+RULE N7ii:F:R6:Tr_M4@4E00 closed form D_b = 4*(-6*ln2)/ln b - (-3); LHS<0, Lstar=8*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+VALUE N7ii:F:R6-ln:Tr_M5@5E00 LHS=-4 G=-4*ln5 D=4 + -16*ln5
+DECISION N7ii:F:R6-ln:Tr_M5@5E00 fails
+VALUE N7ii:F:R6-b=5^4:Tr_M5@5E00 LHS=-4 G=-4*ln5 D=0
+DECISION N7ii:F:R6-b=5^4:Tr_M5@5E00 holds-equal
+RULE N7ii:F:R6:Tr_M5@5E00 closed form D_b = 4*(-4*ln5)/ln b - (-4); LHS<0, Lstar=4*ln5>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+VALUE N7iii:F:R6-ln:tau2@2E00 LHS=1/2 G=1*ln2 D=-1/2 + 4*ln2
+DECISION N7iii:F:R6-ln:tau2@2E00 holds-strict
+VALUE N7iii:F:R6-b=2^8:tau2@2E00 LHS=1/2 G=1*ln2 D=0
+DECISION N7iii:F:R6-b=2^8:tau2@2E00 holds-equal
+VALUE N7iii:F:R6-b=2^9:tau2@2E00 LHS=1/2 G=1*ln2 D=-1/18
+DECISION N7iii:F:R6-b=2^9:tau2@2E00 fails
+RULE N7iii:F:R6:tau2@2E00 closed form D_b = 4*(1*ln2)/ln b - (1/2); LHS>0, Lstar=8*ln2>0: D_b<0 iff ln b>Lstar; D_b=0 iff ln b=Lstar
+VALUE N7iv:F:R5-ln:half@1 LHS=1/2 G=1*ln2 D=-1/2 + 4*ln2
+DECISION N7iv:F:R5-ln:half@1 holds-strict
+VALUE N7iv:F:R5-b=2^8:half@1 LHS=1/2 G=1*ln2 D=0
+DECISION N7iv:F:R5-b=2^8:half@1 holds-equal
+VALUE N7iv:F:R5-b=2^9:half@1 LHS=1/2 G=1*ln2 D=-1/18
+DECISION N7iv:F:R5-b=2^9:half@1 fails
+RULE N7iv:F:R5:half@1 closed form D_b = 4*(1*ln2)/ln b - (1/2); LHS>0, Lstar=8*ln2>0: D_b<0 iff ln b>Lstar; D_b=0 iff ln b=Lstar
+VALUE N7v:F:R5-b=2^16:tau2@2E00 LHS=1/2 G=2*ln2 D=0
+DECISION N7v:F:R5-b=2^16:tau2@2E00 holds-equal
+VALUE N7v:F:R5-b=2^17:tau2@2E00 LHS=1/2 G=2*ln2 D=-1/34
+DECISION N7v:F:R5-b=2^17:tau2@2E00 fails
+RULE N7v:F:R5:tau2@2E00 closed form D_b = 4*(2*ln2)/ln b - (1/2); LHS>0, Lstar=16*ln2>0: D_b<0 iff ln b>Lstar; D_b=0 iff ln b=Lstar
+RULE N7.1:F:R1:repl closed form D_b = 4*(-1*ln2)/ln b - (-1); LHS<0, Lstar=4*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+RULE N7.1:F:R2:repl closed form D_b = 4*(-1/2*ln2)/ln b - (-1); LHS<0, Lstar=2*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+RULE N7.1:F:R3:repl closed form D_b = 4*(-1*ln2)/ln b - (0); LHS=0: sign D_b = sign G = -1 for every b>1
+RULE N7.1:F:R4:repl closed form D_b = 4*(-1/2*ln2)/ln b - (0); LHS=0: sign D_b = sign G = -1 for every b>1
+RULE N7.1:F:R5:repl closed form D_b = 4*(-2*ln2)/ln b - (-3); LHS<0, Lstar=8/3*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+RULE N7.1:F:R6:repl closed form D_b = 4*(-1*ln2)/ln b - (-3); LHS<0, Lstar=4/3*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+RULE N7.1:F:R7:repl closed form D_b = 4*(-2*ln2)/ln b - (-1); LHS<0, Lstar=8*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+RULE N7.1:F:R8:repl closed form D_b = 4*(-1*ln2)/ln b - (-1); LHS<0, Lstar=4*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+RULE N7.1:F:R3:id_M2 closed form D_b = 4*(0)/ln b - (1/2); LHS>0, Lstar=0<=0: D_b<0 for every b>1
+RULE N7.1:F:R4:id_M2 closed form D_b = 4*(0)/ln b - (1/2); LHS>0, Lstar=0<=0: D_b<0 for every b>1
+RULE N7.1:F:R6:Tr closed form D_b = 4*(-2*ln2)/ln b - (-3); LHS<0, Lstar=8/3*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+VALUE N7.1:F:R6-b=2^(5/4):repl@I2 LHS=-3 G=-1*ln2 D=-1/5
+DECISION N7.1:F:R6-b=2^(5/4):repl@I2 fails
+VALUE N7.1:F:R6-b=2^(4/3):repl@I2 LHS=-3 G=-1*ln2 D=0
+DECISION N7.1:F:R6-b=2^(4/3):repl@I2 holds-equal
+VALUE N7.1:F:R6-b=2^(3/2):repl@I2 LHS=-3 G=-1*ln2 D=1/3
+DECISION N7.1:F:R6-b=2^(3/2):repl@I2 holds-strict
+VALUE N7.1:F:R5-b=2^(5/2):repl@I2 LHS=-3 G=-2*ln2 D=-1/5
+DECISION N7.1:F:R5-b=2^(5/2):repl@I2 fails
+VALUE N7.1:F:R5-b=2^(8/3):repl@I2 LHS=-3 G=-2*ln2 D=0
+DECISION N7.1:F:R5-b=2^(8/3):repl@I2 holds-equal
+VALUE N7.1:F:R5-b=2^3:repl@I2 LHS=-3 G=-2*ln2 D=1/3
+DECISION N7.1:F:R5-b=2^3:repl@I2 holds-strict
+VALUE N7.1:F:R6-b=2^(5/2):Tr@I2 LHS=-3 G=-2*ln2 D=-1/5
+DECISION N7.1:F:R6-b=2^(5/2):Tr@I2 fails
+VALUE N7.1:F:R6-b=2^(8/3):Tr@I2 LHS=-3 G=-2*ln2 D=0
+DECISION N7.1:F:R6-b=2^(8/3):Tr@I2 holds-equal
+VALUE N7.1:F:R6-b=2^3:Tr@I2 LHS=-3 G=-2*ln2 D=1/3
+DECISION N7.1:F:R6-b=2^3:Tr@I2 holds-strict
+
+== Optional spot check (R1-response): Remark 3.2 pair under B and B' (tau-density, Tr-norm, ln)
+VALUE OPT:B:R5-ln:repl32@3E00 LHS=-2 G=0 D=2
+DECISION OPT:B:R5-ln:repl32@3E00 holds-strict
+VALUE OPT:Bp:R5-ln:repl32@3E00 LHS=-2 G=-1*ln2 + 1*ln3 D=2 + -4*ln2 + 4*ln3
+DECISION OPT:Bp:R5-ln:repl32@3E00 holds-strict
+VALUE OPT:B:R6-ln:repl32@3E00 LHS=-2 G=0 D=2
+DECISION OPT:B:R6-ln:repl32@3E00 holds-strict
+VALUE OPT:Bp:R6-ln:repl32@3E00 LHS=-2 G=-1*ln2 + 1*ln3 D=2 + -4*ln2 + 4*ln3
+DECISION OPT:Bp:R6-ln:repl32@3E00 holds-strict
+
+== Scalar facts (signs of forms in {1, ln p}, Arb)
+FACT F7a form=-2/3 + 1*ln2 sign=+1   [Arb [0.0264805138932786 +/- 4.28e-17]]
+FACT F7b form=5/6 + 2*ln2 + -2*ln3 sign=+1   [Arb [0.0224031171170046 +/- 3.07e-17]]
+FACT F2a form=-1/2 + 1*ln2 sign=+1   [Arb [0.193147180559945 +/- 3.10e-16]]
+FACT F2b form=3/4 + -1*ln2 sign=+1   [Arb [0.0568528194400547 +/- 9.42e-18]]
+FACT ORD1 form=4/3*ln2 sign=+1   [Arb [0.924196240746594 +/- 2.55e-16]]
+FACT ORD2 form=4 + -8/3*ln2 sign=+1   [Arb [2.15160751850681 +/- 2.51e-15]]
+FACT ORD3 form=-4 + 8*ln2 sign=+1   [Arb [1.54517744447956 +/- 2.48e-15]]
+FACT ORD4 form=8*ln2 sign=+1   [Arb [5.54517744447956 +/- 2.48e-15]]
+
+all values and decisions equal the claims of PROOF.md section 9 (N4-N8) and Proposition 7.1
+PASS

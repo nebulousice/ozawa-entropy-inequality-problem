@@ -1,0 +1,20 @@
+date_utc: 2026-11-29T03:56:32Z
+command: lake build Pipeline.Ozawa.Main ; lake env lean Pipeline/Ozawa/Main.lean
+lean: Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+lake: Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+lean-toolchain: leanprover/lean4:v4.37.0-rc1
+manifest: mathlib 8ec7bd8e5f837ab7e335374928e18341c4e9f385
+manifest: plausible 0d8633efc105d6b15b59a8103614ae0291ee8827
+manifest: LeanSearchClient 146200e1ecbf7397e361475b5c0905adc5fe0670
+manifest: importGraph cf947504529b8e2ee114e852133d13e4ac923e9b
+manifest: proofwidgets 197b8bdfd8bbfea6dff6ac04170a710b231c3aaa
+manifest: aesop 637fdbb8689a3387a82568b07355231f892144d7
+manifest: Qq ad0c9f87cfe7b41b93446472004724a1646a22f4
+manifest: batteries 5bbf09efdc4bc21d831d1a9764c702af15aa564b
+manifest: Cli c830de39b67d5d447d854a4e390fff9bb0a9c897
+sha256 of the target's .lean files (LF-normalized):
+  f65c5df1602c138c638db46c535b600648ccb66d18ea9bb4ef032f0b1f9e0042  Pipeline/Ozawa/Main.lean
+  10b8e541a5789a65b9fd126afee92eaf54e80e3cc1a49b242cccd06d4e1868d6  Pipeline/Ozawa/Rational.lean
+  3361eced87b1c494e5766ff129b8842344de1a51bd36aa06b53a8be1701629ff  Pipeline/Ozawa/Scalar.lean
+  d460179069c1ec0d89e564b7863be7ef3fa67d81cc7d34f1197eb7f3dc7133cf  Pipeline/Ozawa/Spectral.lean
+  c7861cba2e771452228bd41be8a62e4a7cbd3dec6114f5bcc7abbbcad85180d1  Pipeline/Ozawa/Witness.lean

@@ -1,0 +1,72 @@
+# r3_exact_check.py, run 2026-11-28T23:55:55Z
+# Python 3.12.10; platform MINGW64_NT-10.0-26200 3.6.10-5a1665c8.x86_64 x86_64
+# sha256(r3_exact_check.py, LF) 564faf58ea0aec1901274df5784690562b39f23f7b61ae9433186f338a53bd32
+# repo HEAD ee2cf438859a7518f82de2634c3dd88acd72be26 (script uncommitted)
+# ONE implementation (fractions, integers); exact check of hand-proof steps; NOT a certificate
+CHECK C1 e > 8/3 (partial sum to k=3 equals 8/3; later terms positive) : True
+CHECK C2 e < 11/4 (series bracket, N=12) : True
+CHECK C3 e^2 < 8, so ln2 > 2/3: (11/4)^2 = 121/16 < 8 : True
+CHECK C4 e^3 > 16, so ln2 < 3/4: (8/3)^3 = 512/27 > 16 : True
+# A. Under B'' the inequality on M_d (labels R1, R2, R7, R8) is 1 - x^2 <= (4/(d ln b)) g.
+VALUE A1 d=2 base2 D = 1 - 4/d = -1
+VALUE A1 d=3 base2 D = 1 - 4/d = -1/3
+VALUE A1 d=4 base2 D = 1 - 4/d = 0
+VALUE A1 d=5 base2 D = 1 - 4/d = 1/5
+VALUE A1 d=6 base2 D = 1 - 4/d = 1/3
+VALUE A1 d=7 base2 D = 1 - 4/d = 3/7
+VALUE A1 d=8 base2 D = 1 - 4/d = 1/2
+CHECK A1.b2.d2 item-1 pair, base 2, d=2: D = -1 < 0 : True
+CHECK A1.b2.d3 item-1 pair, base 2, d=3: D = -1/3 < 0 : True
+CHECK A1.b2.d4 item-1 pair, base 2, d=4: D = 0 (holds with equality; not a witness) : True
+CHECK A1.b2.d5-8 item-1 pair, base 2, d=5..8: D = 1 - 4/d > 0 : True
+CHECK A1.ln.d2 item-1 pair, ln, d=2: D = 1 - 2 ln2 < 0 iff e < 4 (e < 11/4) : True
+CHECK A1.ln.d>=3 item-1 pair, ln, d>=3: D = 1 - (4/d) ln2 > 0, as ln2 < 3/4 <= d/4 (C4) : True
+CHECK A2.ln.d3 Thm C item 3 pair, ln, d=3: D < 0 iff (3/2)^8 > e^3; (3/2)^8 = 6561/256 > 1331/64 = (11/4)^3 > e^3 : True
+VALUE A2 d=2 base2 (d/(d-1))^(4(d-1)) = 16 vs 2^d = 4: witness=True
+VALUE A2 d=3 base2 (d/(d-1))^(4(d-1)) = 6561/256 vs 2^d = 8: witness=True
+VALUE A2 d=4 base2 (d/(d-1))^(4(d-1)) = 16777216/531441 vs 2^d = 16: witness=True
+VALUE A2 d=5 base2 (d/(d-1))^(4(d-1)) = 152587890625/4294967296 vs 2^d = 32: witness=True
+VALUE A2 d=6 base2 (d/(d-1))^(4(d-1)) = 3656158440062976/95367431640625 vs 2^d = 64: witness=False
+VALUE A2 d=7 base2 (d/(d-1))^(4(d-1)) = 191581231380566414401/4738381338321616896 vs 2^d = 128: witness=False
+VALUE A2 d=8 base2 (d/(d-1))^(4(d-1)) = 19342813113834066795298816/459986536544739960976801 vs 2^d = 256: witness=False
+CHECK A2.b2.d3 Thm C item 3 pair, base 2, d=3: (3/2)^8 > 2^3 : True
+CHECK A2.b2.d4 Thm C item 3 pair, base 2, d=4: (4/3)^12 > 2^4, i.e. (4/3)^3 = 64/27 > 2 : True
+CHECK A2.b2.d5 Thm C item 3 pair, base 2, d=5: (5/4)^16 > 2^5, i.e. 5^16 = 152587890625 > 2^37 = 137438953472 : True
+CHECK A2.b2.d6 Thm C item 3 pair, base 2, d=6: (6/5)^20 < 2^6, so this pair is not a witness at d=6 : True
+CHECK A3.ln.d4 ln, d=4: coefficient 4/(d ln e) = 4/4 = 1 (the inequality is Theorem B) : True
+CHECK A4.ln Prop 4.1, ln: (5/4)^4 = 625/256 < 8/3 < e < 11/4 < 256/81 = (4/3)^4 : True
+CHECK A4.b2 Prop 4.1, base 2: (7/6)^4 = 2401/1296 < 2 < 1296/625 = (6/5)^4 : True
+CHECK A5.c'<1 d=6, base 2: c' = 4/(6 ln2) = 2/(3 ln2) < 1 iff ln2 > 2/3 (C3) : True
+CHECK A5.rho+<c' d=6, base 2: rho+(6) = (1/6)/ln(6/5) < c' iff ln(6/5) > (ln2)/4 iff (6/5)^4 = 1296/625 > 2 : True
+# B. Spectral-norm readings S(density, entropy, b): LHS = 1 - ||T(phi^(1/2))||_op^2.
+CHECK B1 identity on M2 at I2/2: op-norm^2 of (I/2)^(1/2) = 1/2, LHS = 1/2, G = 0, D_b = -1/2 : True
+VALUE B2 d=2 LHS = -3; G (F, tau-density, Tr-entropy) = -2 ln(2/1); negative whenever ln b <= 4(d-1)^2/(2d-1) = 4/3
+CHECK B2.d2 R_d at I_d, d=2: LHS from the spectrum equals -(2d-1)/(d-1)^2 : True
+VALUE B2 d=3 LHS = -5/4; G (F, tau-density, Tr-entropy) = -3 ln(3/2); negative whenever ln b <= 4(d-1)^2/(2d-1) = 16/5
+CHECK B2.d3 R_d at I_d, d=3: LHS from the spectrum equals -(2d-1)/(d-1)^2 : True
+VALUE B2 d=4 LHS = -7/9; G (F, tau-density, Tr-entropy) = -4 ln(4/3); negative whenever ln b <= 4(d-1)^2/(2d-1) = 36/7
+CHECK B2.d4 R_d at I_d, d=4: LHS from the spectrum equals -(2d-1)/(d-1)^2 : True
+VALUE B2 d=5 LHS = -9/16; G (F, tau-density, Tr-entropy) = -5 ln(5/4); negative whenever ln b <= 4(d-1)^2/(2d-1) = 64/9
+CHECK B2.d5 R_d at I_d, d=5: LHS from the spectrum equals -(2d-1)/(d-1)^2 : True
+VALUE B2 d=6 LHS = -11/25; G (F, tau-density, Tr-entropy) = -6 ln(6/5); negative whenever ln b <= 4(d-1)^2/(2d-1) = 100/11
+CHECK B2.d6 R_d at I_d, d=6: LHS from the spectrum equals -(2d-1)/(d-1)^2 : True
+VALUE B2 d=7 LHS = -13/36; G (F, tau-density, Tr-entropy) = -7 ln(7/6); negative whenever ln b <= 4(d-1)^2/(2d-1) = 144/13
+CHECK B2.d7 R_d at I_d, d=7: LHS from the spectrum equals -(2d-1)/(d-1)^2 : True
+CHECK B3.d2 depolarizing at dE00, d=2: op-norm^2 = d/d^2 = 1/d, LHS = 1 - 1/d : True
+CHECK B3.d3 depolarizing at dE00, d=3: op-norm^2 = d/d^2 = 1/d, LHS = 1 - 1/d : True
+CHECK B3.d4 depolarizing at dE00, d=4: op-norm^2 = d/d^2 = 1/d, LHS = 1 - 1/d : True
+CHECK B3.d5 depolarizing at dE00, d=5: op-norm^2 = d/d^2 = 1/d, LHS = 1 - 1/d : True
+CHECK B3.d6 depolarizing at dE00, d=6: op-norm^2 = d/d^2 = 1/d, LHS = 1 - 1/d : True
+CHECK B3.d7 depolarizing at dE00, d=7: op-norm^2 = d/d^2 = 1/d, LHS = 1 - 1/d : True
+CHECK B4.k1 replacement onto P_1/1 on M_2 at I_2: LHS = 1 - r^2 = -3, r^2 - 1 = u(2+u) : True
+CHECK B4.k2 replacement onto P_2/2 on M_3 at I_3: LHS = 1 - r^2 = -5/4, r^2 - 1 = u(2+u) : True
+CHECK B4.k3 replacement onto P_3/3 on M_4 at I_4: LHS = 1 - r^2 = -7/9, r^2 - 1 = u(2+u) : True
+CHECK B4.k4 replacement onto P_4/4 on M_5 at I_5: LHS = 1 - r^2 = -9/16, r^2 - 1 = u(2+u) : True
+CHECK B4.k5 replacement onto P_5/5 on M_6 at I_6: LHS = 1 - r^2 = -11/25, r^2 - 1 = u(2+u) : True
+CHECK B5.lhs T(1)=I2/2 (M1 -> M2): op-norm^2 = 1/4, LHS = 3/4 : True
+CHECK B5.e4 2^16 < (8/3)^12 < e^12, so 2^(16/3) < e^4 : True
+CHECK B5.e2 e^6 < (11/4)^6 < 2^16, so e^2 < 2^(16/3) : True
+CHECK B6 2 < e < e^2 (e^2 > (8/3)^2 = 64/9 > 2) : True
+CHECK B7 T(1)=E00 (M1 -> M2): op-norm^2 = 1, LHS = 0 : True
+RESULT PASS
+# exit code 0

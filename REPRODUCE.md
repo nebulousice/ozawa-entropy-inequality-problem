@@ -1,133 +1,145 @@
-# How to reproduce
+# Reproducing the combined paper on Ozawa's questions (5)(i) and (5)(ii)
 
-Everything below runs from the root of this repository. The archived runs were made on 2026-11-27 on Windows 11 with Git Bash; the scripts are plain Python and bash.
+All commands run from the root of this folder (`results/ozawa-entropy-inequality-problem/`) in a POSIX shell (Git Bash on Windows was used). Nothing here downloads anything except the optional Mathlib cache step of section 3, which you run yourself.
 
-## Versions
+## 0. Versions used
 
-| Tool | Version used for the archived runs |
+| Tool | Version |
 | --- | --- |
-| Python | 3.12.10 |
-| python-flint (primary certificate only) | 0.7.1 (Arb ball arithmetic at 256 bits) |
-| mpmath, numpy (sanity script only) | 1.3.0, 2.5.5 |
-| Lean | `leanprover/lean4:v4.37.0-rc1` (file [`lean/lean-toolchain`](lean/lean-toolchain)) |
-| Mathlib | commit `8ec7bd8e5f837ab7e335374928e18341c4e9f385` (file [`lean/lake-manifest.json`](lean/lake-manifest.json)) |
-| LaTeX | not run: no TeX engine was installed (see the end of this file) |
+| Python | 3.12.10 (Windows-11-10.0.26200-SP0) |
+| python-flint (FLINT/Arb bindings) | 0.7.1 |
+| sympy / mpmath (variant certificates of (5)(ii) only) | 1.14.0 / 1.3.0 |
+| bash | GNU bash 5.3.15 (MINGW64) |
+| Lean | 4.37.0-rc1 (commit 0b77e12952ad39077d80d8bd6b66d601f225c321); Lake 5.0.0-src+0b77e12 |
+| Mathlib | rev 8ec7bd8e5f837ab7e335374928e18341c4e9f385 (`lean/lake-manifest.json`) |
+| TeX | Tectonic 0.17.0 (XeTeX engine). pdflatex is **not installed** on the build machine; the source is plain ASCII with standard packages and should also build with `pdflatex`/`latexmk -pdf`, but that was not run. |
 
-## 1. The two certificates
+Install: `pip install python-flint==0.7.1 sympy==1.14.0 mpmath==1.3.0`.
 
-They decide the sign of $\mathrm{LHS}^2-8\delta\mathrm{Tr}(SA^2)$ for the family at $m=1,\dots,7$, in natural logarithm and in base 2, by strict separation from 0 (14 verdicts each). They do not depend on each other.
+## 1. Certificates for question (5)(i)
+
+The runner scripts `part-i/cert/run_cert.sh` and `run_w10.sh` hard-code the development repository layout; run the four scripts directly instead:
 
 ```bash
-pip install python-flint==0.7.1      # needed by the primary certificate only
-python cert/OZ-1.py   > OZ-1.new.out      # primary: Arb ball arithmetic
-python cert/OZ-1_x.py > OZ-1_x.new.out    # cross-check: Python standard library only
+mkdir -p out-i
+python -I part-i/cert/OZ-1.py   > out-i/OZ-1.new
+python -I part-i/cert/OZ-1_x.py > out-i/OZ-1_x.new
+python -I part-i/cert/W10.py    > out-i/W10.new
+python -I part-i/cert/W10_x.py  > out-i/W10_x.new
 ```
 
-**Script hashes.** Each output prints the sha256 of the script that ran. The archived values are:
+Compare the bodies with the archive (headers differ by date and path):
 
-```
-OZ-1.py    0d288d0018cd185699e7ba3cacd996614f062dce2aaf81255678d135fead5b64
-OZ-1_x.py  9c06901db65be765aba0aa2c5da9260cee59669fc23d89d60a6f7e8b38461923
+```bash
+body() { tr -d '\r' < "$1" | grep -vE '^(run_cert\.sh|run_w10\.sh):|^(command|cwd|date|commit|script|python|flint) *:'; }
+diff <(body out-i/OZ-1.new)   <(body part-i/cert/OZ-1.out)
+diff <(body out-i/OZ-1_x.new) <(body part-i/cert/OZ-1_x.out)
+diff <(body out-i/W10.new)    <(body part-i/cert/W10-20261128/W10.out)
+diff <(body out-i/W10_x.new)  <(body part-i/cert/W10-20261128/W10_x.out)
 ```
 
-**Expected output.** Both scripts exit with code 0. The primary certificate ends with
+Expected: no diff output, and these PASS lines (verbatim):
 
 ```
 PASS: OZ-1 primary certificate (Arb). Literal inequality violated for m = 4..7 (natural log)
       and m = 5..7 (base 2); not violated for m = 1..3 (natural) and m = 1..4 (base 2).
-```
-
-and the cross-check ends with
-
-```
 PASS: OZ-1 cross-check (pure Fractions). Literal inequality violated for m = 4..7 (natural log)
       and m = 5..7 (base 2); not violated for m = 1..3 (natural) and m = 1..4 (base 2).
+PASS: W10 primary certificate (Arb). In base 10, W10a, W10b, W10c (both left terms) are
+      certified strictly positive: (L) and the corrected form with the constant 8 fail.
+PASS: W10 cross-check (pure Fraction; exact power comparison and series enclosures agree).
+      In base 10, W10a, W10b, W10c (both left terms) are strictly positive.
 ```
 
-The header lines (date, working directory, git commit) will differ from the archived ones. Everything else should be identical. To compare the bodies with the archived outputs:
+("(L)" is the literal inequality of (5)(i); "the corrected form" is the other reading; W10a–c are the base-10 instances of the paper.)
+
+Runtimes: archived run 2026-11-27 (fresh clone): 27.74 s and 449.63 s; reruns 2026-11-28 (`part-i/cert/rerun/*/`): 1.5–2.0 s each; W10 2026-11-28: 3.19 s and 2.69 s. Rerun from this folder on 2026-11-29 (`reruns/20261129T031245Z/p1/`): 3 s, 1 s, 2 s, 2 s; all four bodies identical to the archive.
+
+## 2. Certificates for question (5)(ii)
+
+Each runner takes an empty output folder, refuses to overwrite, and finds its scripts through its own path:
 
 ```bash
-diff <(sed -n '/^Witness family/,/^PASS/p' cert/OZ-1.out)   <(sed -n '/^Witness family/,/^PASS/p' OZ-1.new.out)
-diff <(sed -n '/ln 2 enclosure/,/^PASS/p'  cert/OZ-1_x.out) <(sed -n '/ln 2 enclosure/,/^PASS/p'  OZ-1_x.new.out)
+bash part-ii/cert/run_cert.sh out-ii/cert     # reading-table and supplementary-witness certificates
+bash part-ii/cert/run_n48.sh  out-ii/n48      # variant certificate I
+bash part-ii/cert/run_n9.sh   out-ii/n9       # variant certificate II
+bash part-ii/cert/r3/run_r3.sh out-ii/r3      # one-implementation exact check (NOT a certificate)
 ```
 
-Both commands should print nothing. (They were checked against a second run of both scripts made on 2026-11-27: the bodies, 118 and 140 lines, were identical.)
+Expected lines (verbatim, from `compare.txt`, `compare_n48.txt`, `compare_n9.txt`, `r3_exact_check.out`):
 
-**Runtime.** The archived runs took 27.74 s (primary) and 449.63 s (cross-check) on a machine heavily loaded by a parallel Lean build. Unloaded, the same scripts took about 1 s and 5 s.
+```
+A: PASS (exit 0), 102 decisions
+B: PASS (exit 0), 102 decisions
+DECISIONS IDENTICAL (oz2_p1 / oz2_p1_x)
+A: PASS (exit 0), 34 decisions
+B: PASS (exit 0), 34 decisions
+DECISIONS IDENTICAL (oz2_n12 / oz2_n12_x)
+PASS
 
-**Archived outputs:** [`cert/OZ-1.out`](cert/OZ-1.out) and [`cert/OZ-1_x.out`](cert/OZ-1_x.out). Their first two lines and last line come from [`cert/run_cert.sh`](cert/run_cert.sh), the runner used in the original repository: it ran each script from a fresh clone and recorded the wall time. That runner expects the original repository layout (`targets/ozawa-entropy-variation/cert/`) and does not work in this repository; it is kept for the record. Use the direct commands above.
+A: PASS (exit 0), 81 decisions, 204 compared lines
+B: PASS (exit 0), 81 decisions, 204 compared lines
+ALL COMPARED LINES IDENTICAL (DECISION, VALUE, RULE, FACT)
+PASS
 
-**Certified constants** (digits truncated, not rounded; each value is a truncation of the ball printed in `cert/OZ-1.out`, and agrees with the interval printed in `cert/OZ-1_x.out` to all 25 decimals that file prints):
+A: PASS (exit 0), 164 decisions, 383 compared lines
+B: PASS (exit 0), 164 decisions, 383 compared lines
+ALL COMPARED LINES IDENTICAL (DECISION, VALUE, RULE, FACT)
+PASS
 
-| $m$ | LHS | $\mathrm{Tr}((\rho+\sigma)A^2)$ | $\delta$ (natural log) | (LHS/RHS)², natural log | $\delta_2$ (base 2) | (LHS/RHS)², base 2 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 5 | 5/13 | 1/13 | 0.16302362949436594046925930… | 1.47453848334865481700577… | 0.23519338181924149141542913… | 1.02207219236025795050724… |
-| 7 | 7/25 | 1/25 | 0.09803911327973198061225941… | 2.49900261032501436705753… | 0.14144054254182064515437899… | 1.73217661355872738185832… |
+# ONE implementation (fractions, integers); exact check of hand-proof steps; NOT a certificate
+RESULT PASS
+```
 
-## 2. The sanity script (not a certificate)
+`run_cert.sh` also compares the reading-table bodies with the earlier archived run `part-ii/cert/out/20261128T193353Z/` and writes `REPRODUCED=1` to `reproduce_prev.txt`.
+
+Archived runs: `part-ii/cert/out/` (2026-11-28T20:15:09Z, 21:25:04Z, 22:52:28Z), fresh-clone reruns in `part-ii/cert/rerun/`, exact check `part-ii/cert/r3/20261129T005235Z/`. Recorded wall times (A / B): reading table 6 s / 10 s, supplementary 7 s / 6 s, variant I 5 s / 8 s, variant II 31 s / 11 s. Rerun from this folder on 2026-11-29 (`reruns/20261129T031245Z/`): all four runners exit 0 with the lines above (20 s, 13 s, 16 s, 4 s in total per runner).
+
+## 3. Lean
 
 ```bash
-pip install mpmath==1.3.0 numpy==2.5.5
-python prover/check_proof.py
-```
-
-Expected: exit code 0, and the last lines
-
-```
-RESULT: all 42 checks passed.
-versions: python 3.12.10 | mpmath 1.3.0 | numpy 2.5.5
-```
-
-Archived output: [`prover/out/check_proof.log`](prover/out/check_proof.log). Runtime: 52.5 s in a rerun on 2026-11-27, on a machine that was also running Lean builds.
-
-## 3. The Lean formalization
-
-[`lean/`](lean/) is a standalone Lake project:
-- `lakefile.toml`, `lean-toolchain` and `lake-manifest.json` are byte-identical copies from the original repository's shared Lean project;
-- `Pipeline.lean` is a new root module that imports only `Pipeline.Ozawa.Main`;
-- `Pipeline/Ozawa/*.lean` are byte-identical copies of the five files that passed the check.
-
-**Steps.**
-
-```bash
-# 1. Install elan, the Lean toolchain manager: https://github.com/leanprover/elan
-#    The file lean/lean-toolchain makes elan fetch leanprover/lean4:v4.37.0-rc1 automatically.
 cd lean
-# 2. Download the prebuilt Mathlib files for the pinned commit (needs network access).
-lake exe cache get
-# 3. Build the root module and the Ozawa files.
-lake build
+lake exe cache get      # optional: downloads Mathlib's compiled files for rev 8ec7bd8 (you run this yourself)
 cd ..
-# 4. Run the check: build, sorry/admit scan, axiom check.
-bash scripts/lean_check.sh Ozawa
+bash scripts/lean_check.sh Ozawa     # question (5)(i)
+bash scripts/lean_check.sh Ozawa2    # question (5)(ii)
 ```
 
-**Do not run `lake update`.** `lakefile.toml` asks for Mathlib `master`; only the manifest pins the commit `8ec7bd8e5f837ab7e335374928e18341c4e9f385`. `lake update` would move Mathlib to a newer commit, on which the files may not build. If `lake exe cache get` cannot find prebuilt files for this commit, `lake build` compiles Mathlib from source, which takes hours.
+`lean_check.sh` runs `lake build` on the whole project (root module `lean/Pipeline.lean` imports both parts), scans the part's files for `sorry`/`admit`, and checks every `#print axioms` line of the part's `Main.lean`. It overwrites `lean/Pipeline/<Slug>/build.log` and `axioms.log` in your copy.
 
-**Expected output** of step 4: `Build completed successfully` (the job count will differ from the archived 6965, which counted other projects in the original repository), an empty `sorry / admit scan`, 28 lines of the form
+To build only one part's module and keep the logs outside `lean/`, use the target-only variant (same three checks; it needs an empty output folder):
+
+```bash
+bash scripts/lean_check_target.sh lean Ozawa  out-lean/Ozawa     # question (5)(i)
+bash scripts/lean_check_target.sh lean Ozawa2 out-lean/Ozawa2    # question (5)(ii); not run with this script here
+```
+
+It writes `versions.txt` (date, Lean and Lake versions, manifest revisions, SHA-256 of the part's `.lean` files), `build.log`, `sorry_scan.txt`, `axioms.log` and `result.txt`.
+
+Archived target-only record for (5)(i): `part-i/lean_logs/20261129T035632Z/` (2026-11-29T03:56:32Z; run in the development repository's Lake project, same toolchain and `lake-manifest.json`, Part I files byte-identical to `lean/Pipeline/Ozawa/`, hashes in `versions.txt`). Build log ends "Build completed successfully (6954 jobs)."; 28 of 28 axiom lines standard, identical to the 2026-11-28 record `lean/Pipeline/Ozawa/axioms.log`. Wall time 4 min 56 s (build mostly replayed from the Lake cache, about 2 min; axiom step about 3 min). Expected last line (verbatim; the platform part depends on the machine):
 
 ```
-'Pipeline.Ozawa.ozawa_question_literal_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS lean_check_target Ozawa (28 axiom lines, all standard) (Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release))
 ```
 
-and the final line
+Expected for `lean_check.sh` (archived record of 2026-11-28, development repository; its whole-project build log is not shipped because it names files unrelated to this paper):
 
 ```
 PASS lean_check Ozawa (Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release))
 ```
 
-(the platform string depends on your machine). Step 4 overwrites `lean/Pipeline/Ozawa/build.log` and `axioms.log`; the archived output of the independent rerun is [`cert/OZ-1_lean.out`](cert/OZ-1_lean.out).
+with 28 axiom lines for (5)(i) and 20 for (5)(ii), each `[propext, Classical.choice, Quot.sound]`. For (5)(ii) the archived record is of `lake build Pipeline.Ozawa2.Main` (2026-11-28T23:38:15Z, `part-ii/lean_logs/`): "Build completed successfully (5746 jobs)." and 20 of 20 axiom lines standard; no archived `lean_check.sh Ozawa2` line exists, so the expected line is `PASS lean_check Ozawa2 (<first line of lean --version>)`. The platform part of the PASS line depends on the machine.
 
-**Runtime.** In the original repository, with Mathlib already built, the check took 3 min 36 s on a loaded machine. The cache download and a standalone build from scratch were not timed.
+The standalone `lean/` folder was **not** built in this folder (Mathlib's compiled files are not shipped and were not downloaded); its `.lean` files are byte-identical to the development repository's files at commit e92a1fd, where both checks passed.
 
-**Not yet tested in this layout.** The standalone project was assembled for this repository on 2026-11-27 but was not built here: the machine was busy with other Lean builds, and an attempt to compile the root module against the original project's build timed out after 300 s. The Lean files, the lakefile, the toolchain file and the manifest are byte-identical to those that passed; only the two-line root module is new. Building it is the first thing to do before relying on this layout.
-
-## 4. The paper
-
-No TeX engine (`latexmk`, `pdflatex` or `tectonic`) was installed where this was written, so no PDF is included. With a TeX distribution:
+## 4. Paper
 
 ```bash
-latexmk -pdf paper.tex
+tectonic -X compile paper.tex        # or: latexmk -pdf paper.tex (not tested here)
 ```
 
-The paper uses only `amsart` and the standard packages `amssymb`, `amsthm`, `array`, `hyperref` and `booktabs`, and it is pure ASCII. Instead of a compile, it passed a static check on 2026-11-27: balanced braces, environments and math delimiters; every `\ref` and `\eqref` has a `\label`; every `\cite` has a `\bibitem` and every `\bibitem` is cited and linked; every custom macro is defined; no `$$` or `$`. What a static check cannot verify (overfull boxes, the exact page layout, hyperref warnings) has not been verified.
+Build of 2026-11-29 (with the stage-10 audit fixes, the DOI line and the approved credit lines) with Tectonic 0.17.0: `paper.pdf`, 81 pages; no errors, no undefined references or citations, no overfull boxes; the only warnings are 83 underfull-box notes. SHA-256 of the final files: see `ZENODO_NOTES.md`.
+
+## 5. Provenance
+
+Proof packages: `proof/PROOF-part-I.md` (synced 2026-11-29, commit bd6c346), `proof/PROOF-part-II.md` (version 1, synced commit 3204b80). Review passes: (5)(i) round 10 at commit 2bd228c (fixes verified at c80d61e); (5)(ii) round 6 at commit 7b5a4e6 (fixes verified at e92a1fd).

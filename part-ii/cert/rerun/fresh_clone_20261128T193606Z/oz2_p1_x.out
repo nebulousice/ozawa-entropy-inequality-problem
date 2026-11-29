@@ -1,0 +1,263 @@
+command : python oz2_p1_x.py
+date    : 2026-11-28T19:36:20Z
+commit  : 1a58ba105cf49a33f801c1b7bc481839bc1c0e56 (cert/ has uncommitted files)
+script  : oz2_p1_x.py sha256 38d889ed9036302a4c8a0092fbb1914a5dfb1b52257fd354cbcdd3a7340488b0
+python  : 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+libs    : fractions (stdlib) only
+platform: Windows-11-10.0.26200-SP0
+
+Channel checks (exact Fractions): CP = Choi matrix PSD (exact elimination).
+  id_M2  identity on M_2      CP=True Tr-preserving=True tau-preserving=True
+  repl   Tr(X)|0><0| on M_2   CP=True Tr-preserving=True tau-preserving=True
+  Tr     trace M_2 -> C       CP=True Tr-preserving=True tau-preserving=False
+  tau2   Tr/2 M_2 -> C        CP=True Tr-preserving=False tau-preserving=True
+  id_M1  identity on M_1      CP=True Tr-preserving=True tau-preserving=True
+
+Part 1. 16 readings x witnesses at d = 2 (phi = s I/2), plus n = m = 1 (phi = 1).
+        N*gain = ln R; 'fact' is the only transcendental input used for the decision.
+  R1 ln   id_M2  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R1-ln:id_M2 holds-equal
+  R1 ln   repl   LHS=-1    N=1 R=1/2    -> fails        (claimed fails       ) fact: ln(2) > 1/4  [artanh series, 1 terms: ln(2) >= 0.666666666666666]
+DECISION R1-ln:repl fails
+  R1 ln   Tr     LHS=-1    N=1 R=1/2    -> fails        (claimed fails       ) fact: ln(2) > 1/4  [artanh series, 1 terms: ln(2) >= 0.666666666666666]
+DECISION R1-ln:Tr fails
+  R1 ln   tau2   LHS=1/2   N=2 R=1/2    -> fails        (claimed fails       ) fact: none (ln y > 0 for y > 1)
+DECISION R1-ln:tau2 fails
+  R1 ln   id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R1-ln:id_M1 holds-equal
+  R1 log2 id_M2  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R1-log2:id_M2 holds-equal
+  R1 log2 repl   LHS=-1    N=1 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(1) * (1/2)^4 < 1)
+DECISION R1-log2:repl fails
+  R1 log2 Tr     LHS=-1    N=1 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(1) * (1/2)^4 < 1)
+DECISION R1-log2:Tr fails
+  R1 log2 tau2   LHS=1/2   N=2 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(-2) * (1/2)^8 < 1)
+DECISION R1-log2:tau2 fails
+  R1 log2 id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R1-log2:id_M1 holds-equal
+  R2 ln   id_M2  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R2-ln:id_M2 holds-equal
+  R2 ln   repl   LHS=-1    N=2 R=1/2    -> fails        (claimed fails       ) fact: ln(2) > 1/2  [artanh series, 1 terms: ln(2) >= 0.666666666666666]
+DECISION R2-ln:repl fails
+  R2 ln   Tr     LHS=-1    N=2 R=1/2    -> fails        (claimed fails       ) fact: ln(2) > 1/2  [artanh series, 1 terms: ln(2) >= 0.666666666666666]
+DECISION R2-ln:Tr fails
+  R2 ln   tau2   LHS=1/2   N=1 R=1      -> fails        (claimed fails       ) fact: none (ln 1 = 0)
+DECISION R2-ln:tau2 fails
+  R2 ln   id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R2-ln:id_M1 holds-equal
+  R2 log2 id_M2  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R2-log2:id_M2 holds-equal
+  R2 log2 repl   LHS=-1    N=2 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(2) * (1/2)^4 < 1)
+DECISION R2-log2:repl fails
+  R2 log2 Tr     LHS=-1    N=2 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(2) * (1/2)^4 < 1)
+DECISION R2-log2:Tr fails
+  R2 log2 tau2   LHS=1/2   N=1 R=1      -> fails        (claimed fails       ) fact: none (exact: 2^(-1) * (1)^8 < 1)
+DECISION R2-log2:tau2 fails
+  R2 log2 id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R2-log2:id_M1 holds-equal
+  R3 ln   id_M2  LHS=1/2   N=1 R=1      -> fails        (claimed fails       ) fact: none (ln 1 = 0)
+DECISION R3-ln:id_M2 fails
+  R3 ln   repl   LHS=0     N=1 R=1/2    -> fails        (claimed fails       ) fact: none (ln y > 0 for y > 1)
+DECISION R3-ln:repl fails
+  R3 ln   Tr     LHS=-1    N=1 R=1/2    -> fails        (claimed fails       ) fact: ln(2) > 1/4  [artanh series, 1 terms: ln(2) >= 0.666666666666666]
+DECISION R3-ln:Tr fails
+  R3 ln   tau2   LHS=1/2   N=2 R=1/2    -> fails        (claimed fails       ) fact: none (ln y > 0 for y > 1)
+DECISION R3-ln:tau2 fails
+  R3 ln   id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R3-ln:id_M1 holds-equal
+  R3 log2 id_M2  LHS=1/2   N=1 R=1      -> fails        (claimed fails       ) fact: none (exact: 2^(-1) * (1)^8 < 1)
+DECISION R3-log2:id_M2 fails
+  R3 log2 repl   LHS=0     N=1 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(0) * (1/2)^4 < 1)
+DECISION R3-log2:repl fails
+  R3 log2 Tr     LHS=-1    N=1 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(1) * (1/2)^4 < 1)
+DECISION R3-log2:Tr fails
+  R3 log2 tau2   LHS=1/2   N=2 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(-2) * (1/2)^8 < 1)
+DECISION R3-log2:tau2 fails
+  R3 log2 id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R3-log2:id_M1 holds-equal
+  R4 ln   id_M2  LHS=1/2   N=1 R=1      -> fails        (claimed fails       ) fact: none (ln 1 = 0)
+DECISION R4-ln:id_M2 fails
+  R4 ln   repl   LHS=0     N=2 R=1/2    -> fails        (claimed fails       ) fact: none (ln y > 0 for y > 1)
+DECISION R4-ln:repl fails
+  R4 ln   Tr     LHS=-1    N=2 R=1/2    -> fails        (claimed fails       ) fact: ln(2) > 1/2  [artanh series, 1 terms: ln(2) >= 0.666666666666666]
+DECISION R4-ln:Tr fails
+  R4 ln   tau2   LHS=1/2   N=1 R=1      -> fails        (claimed fails       ) fact: none (ln 1 = 0)
+DECISION R4-ln:tau2 fails
+  R4 ln   id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R4-ln:id_M1 holds-equal
+  R4 log2 id_M2  LHS=1/2   N=1 R=1      -> fails        (claimed fails       ) fact: none (exact: 2^(-1) * (1)^8 < 1)
+DECISION R4-log2:id_M2 fails
+  R4 log2 repl   LHS=0     N=2 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(0) * (1/2)^4 < 1)
+DECISION R4-log2:repl fails
+  R4 log2 Tr     LHS=-1    N=2 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(2) * (1/2)^4 < 1)
+DECISION R4-log2:Tr fails
+  R4 log2 tau2   LHS=1/2   N=1 R=1      -> fails        (claimed fails       ) fact: none (exact: 2^(-1) * (1)^8 < 1)
+DECISION R4-log2:tau2 fails
+  R4 log2 id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R4-log2:id_M1 holds-equal
+  R5 ln   id_M2  LHS=-1    N=1 R=1      -> holds-strict (claimed holds-strict) fact: none (ln 1 = 0)
+DECISION R5-ln:id_M2 holds-strict
+  R5 ln   repl   LHS=-3    N=1 R=1/4    -> fails        (claimed fails       ) fact: ln(4) > 3/4  [artanh series, 1 terms: ln(4) >= 1.200000000000000]
+DECISION R5-ln:repl fails
+  R5 ln   Tr     LHS=-3    N=1 R=1/4    -> fails        (claimed fails       ) fact: ln(4) > 3/4  [artanh series, 1 terms: ln(4) >= 1.200000000000000]
+DECISION R5-ln:Tr fails
+  R5 ln   tau2   LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R5-ln:tau2 holds-equal
+  R5 ln   id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R5-ln:id_M1 holds-equal
+  R5 log2 id_M2  LHS=-1    N=1 R=1      -> holds-strict (claimed holds-strict) fact: none (exact: 2^(1) * (1)^4 > 1)
+DECISION R5-log2:id_M2 holds-strict
+  R5 log2 repl   LHS=-3    N=1 R=1/4    -> fails        (claimed fails       ) fact: none (exact: 2^(3) * (1/4)^4 < 1)
+DECISION R5-log2:repl fails
+  R5 log2 Tr     LHS=-3    N=1 R=1/4    -> fails        (claimed fails       ) fact: none (exact: 2^(3) * (1/4)^4 < 1)
+DECISION R5-log2:Tr fails
+  R5 log2 tau2   LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R5-log2:tau2 holds-equal
+  R5 log2 id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R5-log2:id_M1 holds-equal
+  R6 ln   id_M2  LHS=-1    N=1 R=1      -> holds-strict (claimed holds-strict) fact: none (ln 1 = 0)
+DECISION R6-ln:id_M2 holds-strict
+  R6 ln   repl   LHS=-3    N=1 R=1/2    -> holds-strict (claimed holds-strict) fact: ln(2) < 3/4  [artanh series, 1 terms + tail: ln(2) <= 0.694444444444445]
+DECISION R6-ln:repl holds-strict
+  R6 ln   Tr     LHS=-3    N=1 R=1/4    -> fails        (claimed fails       ) fact: ln(4) > 3/4  [artanh series, 1 terms: ln(4) >= 1.200000000000000]
+DECISION R6-ln:Tr fails
+  R6 ln   tau2   LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R6-ln:tau2 holds-equal
+  R6 ln   id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R6-ln:id_M1 holds-equal
+  R6 log2 id_M2  LHS=-1    N=1 R=1      -> holds-strict (claimed holds-strict) fact: none (exact: 2^(1) * (1)^4 > 1)
+DECISION R6-log2:id_M2 holds-strict
+  R6 log2 repl   LHS=-3    N=1 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(3) * (1/2)^4 < 1)
+DECISION R6-log2:repl fails
+  R6 log2 Tr     LHS=-3    N=1 R=1/4    -> fails        (claimed fails       ) fact: none (exact: 2^(3) * (1/4)^4 < 1)
+DECISION R6-log2:Tr fails
+  R6 log2 tau2   LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R6-log2:tau2 holds-equal
+  R6 log2 id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R6-log2:id_M1 holds-equal
+  R7 ln   id_M2  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R7-ln:id_M2 holds-equal
+  R7 ln   repl   LHS=-1    N=1 R=1/4    -> fails        (claimed fails       ) fact: ln(4) > 1/4  [artanh series, 1 terms: ln(4) >= 1.200000000000000]
+DECISION R7-ln:repl fails
+  R7 ln   Tr     LHS=-3    N=1 R=1/4    -> fails        (claimed fails       ) fact: ln(4) > 3/4  [artanh series, 1 terms: ln(4) >= 1.200000000000000]
+DECISION R7-ln:Tr fails
+  R7 ln   tau2   LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R7-ln:tau2 holds-equal
+  R7 ln   id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R7-ln:id_M1 holds-equal
+  R7 log2 id_M2  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R7-log2:id_M2 holds-equal
+  R7 log2 repl   LHS=-1    N=1 R=1/4    -> fails        (claimed fails       ) fact: none (exact: 2^(1) * (1/4)^4 < 1)
+DECISION R7-log2:repl fails
+  R7 log2 Tr     LHS=-3    N=1 R=1/4    -> fails        (claimed fails       ) fact: none (exact: 2^(3) * (1/4)^4 < 1)
+DECISION R7-log2:Tr fails
+  R7 log2 tau2   LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R7-log2:tau2 holds-equal
+  R7 log2 id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R7-log2:id_M1 holds-equal
+  R8 ln   id_M2  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R8-ln:id_M2 holds-equal
+  R8 ln   repl   LHS=-1    N=1 R=1/2    -> fails        (claimed fails       ) fact: ln(2) > 1/4  [artanh series, 1 terms: ln(2) >= 0.666666666666666]
+DECISION R8-ln:repl fails
+  R8 ln   Tr     LHS=-3    N=1 R=1/4    -> fails        (claimed fails       ) fact: ln(4) > 3/4  [artanh series, 1 terms: ln(4) >= 1.200000000000000]
+DECISION R8-ln:Tr fails
+  R8 ln   tau2   LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R8-ln:tau2 holds-equal
+  R8 ln   id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (ln 1 = 0)
+DECISION R8-ln:id_M1 holds-equal
+  R8 log2 id_M2  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R8-log2:id_M2 holds-equal
+  R8 log2 repl   LHS=-1    N=1 R=1/2    -> fails        (claimed fails       ) fact: none (exact: 2^(1) * (1/2)^4 < 1)
+DECISION R8-log2:repl fails
+  R8 log2 Tr     LHS=-3    N=1 R=1/4    -> fails        (claimed fails       ) fact: none (exact: 2^(3) * (1/4)^4 < 1)
+DECISION R8-log2:Tr fails
+  R8 log2 tau2   LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R8-log2:tau2 holds-equal
+  R8 log2 id_M1  LHS=0     N=1 R=1      -> holds-equal  (claimed holds-equal ) fact: none (exact: 2^(0) * (1)^4 = 1)
+DECISION R8-log2:id_M1 holds-equal
+
+Answer to the printed question under each reading:
+  R1-ln: NEGATIVE, witnesses repl, Tr
+  R1-log2: NEGATIVE, witnesses repl, Tr
+  R2-ln: NEGATIVE, witnesses repl, Tr
+  R2-log2: NEGATIVE, witnesses repl, Tr
+  R3-ln: NEGATIVE, witnesses repl, Tr
+  R3-log2: NEGATIVE, witnesses repl, Tr
+  R4-ln: NEGATIVE, witnesses repl, Tr
+  R4-log2: NEGATIVE, witnesses repl, Tr
+  R5-ln: NEGATIVE, witnesses repl, Tr
+  R5-log2: NEGATIVE, witnesses repl, Tr
+  R6-ln: NEGATIVE, witnesses Tr (Tr preserves Tr but not tau: valid only if 'TP' means Tr-preserving for n != m; the square witnesses decide nothing negative here)
+  R6-log2: NEGATIVE, witnesses repl, Tr
+  R7-ln: NEGATIVE, witnesses repl, Tr
+  R7-log2: NEGATIVE, witnesses repl, Tr
+  R8-ln: NEGATIVE, witnesses repl, Tr
+  R8-log2: NEGATIVE, witnesses repl, Tr
+
+Part 2. OZ2-6 (reading R2): completely depolarizing channel on M_d at phi = P_(d-1)/(d-1).
+  d=2  ln   CP,TP,unital=True LHS=1/2   N=2 R=2              -> holds-strict (claimed holds-strict) fact: ln(2) > 1/4  [artanh series, 1 terms: ln(2) >= 0.666666666666666]
+DECISION R2-ln:depol-d2 holds-strict
+  d=2  log2 CP,TP,unital=True LHS=1/2   N=2 R=2              -> holds-strict (claimed holds-strict) fact: none (exact: 2^(-2) * (2)^8 > 1)
+DECISION R2-log2:depol-d2 holds-strict
+  d=3  ln   CP,TP,unital=True LHS=1/3   N=3 R=3/2            -> holds-strict (claimed holds-strict) fact: ln(3/2) > 1/4  [artanh series, 1 terms: ln(3/2) >= 0.400000000000000]
+DECISION R2-ln:depol-d3 holds-strict
+  d=3  log2 CP,TP,unital=True LHS=1/3   N=3 R=3/2            -> holds-strict (claimed holds-strict) fact: none (exact: 2^(-3) * (3/2)^12 > 1)
+DECISION R2-log2:depol-d3 holds-strict
+  d=4  ln   CP,TP,unital=True LHS=1/4   N=4 R=4/3            -> holds-strict (claimed holds-strict) fact: ln(4/3) > 1/4  [artanh series, 1 terms: ln(4/3) >= 0.285714285714285]
+DECISION R2-ln:depol-d4 holds-strict
+  d=4  log2 CP,TP,unital=True LHS=1/4   N=4 R=4/3            -> holds-strict (claimed holds-strict) fact: none (exact: 2^(-4) * (4/3)^16 > 1)
+DECISION R2-log2:depol-d4 holds-strict
+  d=5  ln   CP,TP,unital=True LHS=1/5   N=5 R=5/4            -> fails        (claimed fails       ) fact: ln(5/4) < 1/4  [artanh series, 1 terms + tail: ln(5/4) <= 0.223148148148149]
+DECISION R2-ln:depol-d5 fails
+  d=5  log2 CP,TP,unital=True LHS=1/5   N=5 R=5/4            -> holds-strict (claimed holds-strict) fact: none (exact: 2^(-5) * (5/4)^20 > 1)
+DECISION R2-log2:depol-d5 holds-strict
+  d=6  ln   CP,TP,unital=True LHS=1/6   N=6 R=6/5            -> fails        (claimed fails       ) fact: ln(6/5) < 1/4  [artanh series, 1 terms + tail: ln(6/5) <= 0.182323232323233]
+DECISION R2-ln:depol-d6 fails
+  d=6  log2 CP,TP,unital=True LHS=1/6   N=6 R=6/5            -> holds-strict (claimed holds-strict) fact: none (exact: 2^(-6) * (6/5)^24 > 1)
+DECISION R2-log2:depol-d6 holds-strict
+  d=7  ln   CP,TP,unital=True LHS=1/7   N=7 R=7/6            -> fails        (claimed fails       ) fact: ln(7/6) < 1/4  [artanh series, 1 terms + tail: ln(7/6) <= 0.154151404151405]
+DECISION R2-ln:depol-d7 fails
+  d=7  log2 CP,TP,unital=True LHS=1/7   N=7 R=7/6            -> fails        (claimed fails       ) fact: none (exact: 2^(-7) * (7/6)^28 < 1)
+DECISION R2-log2:depol-d7 fails
+  d=8  ln   CP,TP,unital=True LHS=1/8   N=8 R=8/7            -> fails        (claimed fails       ) fact: ln(8/7) < 1/4  [artanh series, 1 terms + tail: ln(8/7) <= 0.133531746031747]
+DECISION R2-ln:depol-d8 fails
+  d=8  log2 CP,TP,unital=True LHS=1/8   N=8 R=8/7            -> fails        (claimed fails       ) fact: none (exact: 2^(-8) * (8/7)^32 < 1)
+DECISION R2-log2:depol-d8 fails
+  d=9  ln   CP,TP,unital=True LHS=1/9   N=9 R=9/8            -> fails        (claimed fails       ) fact: ln(9/8) < 1/4  [artanh series, 1 terms + tail: ln(9/8) <= 0.117783224400872]
+DECISION R2-ln:depol-d9 fails
+  d=9  log2 CP,TP,unital=True LHS=1/9   N=9 R=9/8            -> fails        (claimed fails       ) fact: none (exact: 2^(-9) * (9/8)^36 < 1)
+DECISION R2-log2:depol-d9 fails
+  d=10 ln   CP,TP,unital=True LHS=1/10  N=10 R=10/9           -> fails        (claimed fails       ) fact: ln(10/9) < 1/4  [artanh series, 1 terms + tail: ln(10/9) <= 0.105360623781677]
+DECISION R2-ln:depol-d10 fails
+  d=10 log2 CP,TP,unital=True LHS=1/10  N=10 R=10/9           -> fails        (claimed fails       ) fact: none (exact: 2^(-10) * (10/9)^40 < 1)
+DECISION R2-log2:depol-d10 fails
+  d=11 ln   CP,TP,unital=True LHS=1/11  N=11 R=11/10          -> fails        (claimed fails       ) fact: ln(11/10) < 1/4  [artanh series, 1 terms + tail: ln(11/10) <= 0.095310245310246]
+DECISION R2-ln:depol-d11 fails
+  d=11 log2 CP,TP,unital=True LHS=1/11  N=11 R=11/10          -> fails        (claimed fails       ) fact: none (exact: 2^(-11) * (11/10)^44 < 1)
+DECISION R2-log2:depol-d11 fails
+  d=12 ln   CP,TP,unital=True LHS=1/12  N=12 R=12/11          -> fails        (claimed fails       ) fact: ln(12/11) < 1/4  [artanh series, 1 terms + tail: ln(12/11) <= 0.087011418533158]
+DECISION R2-ln:depol-d12 fails
+  d=12 log2 CP,TP,unital=True LHS=1/12  N=12 R=12/11          -> fails        (claimed fails       ) fact: none (exact: 2^(-12) * (12/11)^48 < 1)
+DECISION R2-log2:depol-d12 fails
+  Threshold form: R2 fails at d iff (d/(d-1))^4 < b.
+    (4/3)^4 = 256/81, (5/4)^4 = 625/256, (6/5)^4 = 1296/625, (7/6)^4 = 2401/1296
+    base 2 (exact): (6/5)^4 >= 2: True ; (7/6)^4 < 2: True
+
+Transcendental facts used (natural-log items only; base-2 items are exact rational):
+  ln(10/9) < 1/4
+  ln(11/10) < 1/4
+  ln(12/11) < 1/4
+  ln(2) < 3/4
+  ln(2) > 1/2
+  ln(2) > 1/4
+  ln(3/2) > 1/4
+  ln(4) > 1/4
+  ln(4) > 3/4
+  ln(4/3) > 1/4
+  ln(5/4) < 1/4
+  ln(6/5) < 1/4
+  ln(7/6) < 1/4
+  ln(8/7) < 1/4
+  ln(9/8) < 1/4
+
+PASS

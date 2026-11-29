@@ -1,0 +1,415 @@
+command : python oz2_n9_x.py
+date    : 2026-11-29T03:13:32Z
+commit  : 7cce3bf851be5bc9b270d27ca414dab728ae9f17 (cert/ has uncommitted files)
+script  : oz2_n9_x.py sha256 60cd5d84ca8da81d9dbaf3953153f4ea305be7179055c3da4145865f2cb1bf09
+python  : 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+library : sympy 1.14.0; fractions (stdlib)
+platform: Windows-11-10.0.26200-SP0
+
+oz2_n9_x.py (implementation B, sympy 1.14.0 + fractions; no flint, no Arb, no floats)
+
+== Channel checks (images of matrix units; Choi matrix PSD by exact LDL^T)
+VALUE CH:Tr n=2 m=1 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:dep11 n=11 m=11 CP=true TP=true tauP=true unital=true
+VALUE CH:dep18 n=18 m=18 CP=true TP=true tauP=true unital=true
+VALUE CH:e0 n=1 m=2 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:repl n=2 m=2 CP=true TP=true tauP=true unital=false
+VALUE CH:repl32 n=3 m=2 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:replP2 n=3 m=3 CP=true TP=true tauP=true unital=false
+VALUE CH:tau2 n=2 m=1 CP=true TP=false tauP=true unital=n.a.
+VALUE CH:tau3 n=3 m=1 CP=true TP=false tauP=true unital=n.a.
+VALUE CH:tau4 n=4 m=1 CP=true TP=false tauP=true unital=n.a.
+VALUE CH:unif10 n=1 m=10 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:unif11 n=1 m=11 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:unif17 n=1 m=17 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:unif18 n=1 m=18 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:unif2 n=1 m=2 CP=true TP=true tauP=false unital=n.a.
+VALUE CH:xI2_16 n=16 m=32 CP=true TP=false tauP=true unital=n.a.
+VALUE CH:xI2_2 n=2 m=4 CP=true TP=false tauP=true unital=n.a.
+VALUE CH:xI2_4 n=4 m=8 CP=true TP=false tauP=true unital=n.a.
+
+== N9 (a): convention N
+VALUE N9a:N:R1-ln:repl@I2/2 LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N9a:N:R1-ln:repl@I2/2 fails
+VALUE N9a:N:R1-log2:repl@I2/2 LHS=-1 G=-1*ln2 D=-3
+DECISION N9a:N:R1-log2:repl@I2/2 fails
+VALUE N9a:N:R2-ln:repl@I2/2 LHS=-1 G=-1/2*ln2 D=1 + -2*ln2
+DECISION N9a:N:R2-ln:repl@I2/2 fails
+VALUE N9a:N:R2-log2:repl@I2/2 LHS=-1 G=-1/2*ln2 D=-1
+DECISION N9a:N:R2-log2:repl@I2/2 fails
+VALUE N9a:N:R3-ln:repl@I2/2 LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N9a:N:R3-ln:repl@I2/2 fails
+VALUE N9a:N:R3-log2:repl@I2/2 LHS=0 G=-1*ln2 D=-4
+DECISION N9a:N:R3-log2:repl@I2/2 fails
+VALUE N9a:N:R4-ln:repl@I2/2 LHS=0 G=-1/2*ln2 D=-2*ln2
+DECISION N9a:N:R4-ln:repl@I2/2 fails
+VALUE N9a:N:R4-log2:repl@I2/2 LHS=0 G=-1/2*ln2 D=-2
+DECISION N9a:N:R4-log2:repl@I2/2 fails
+VALUE N9a:N:R5-ln:repl@I2 LHS=-3 G=-2*ln2 D=3 + -8*ln2
+DECISION N9a:N:R5-ln:repl@I2 fails
+VALUE N9a:N:R5-log2:repl@I2 LHS=-3 G=-2*ln2 D=-5
+DECISION N9a:N:R5-log2:repl@I2 fails
+VALUE N9a:N:R6-ln:repl@I2 LHS=-3 G=-1*ln2 D=3 + -4*ln2
+DECISION N9a:N:R6-ln:repl@I2 holds-strict
+VALUE N9a:N:R6-log2:repl@I2 LHS=-3 G=-1*ln2 D=-1
+DECISION N9a:N:R6-log2:repl@I2 fails
+VALUE N9a:N:R7-ln:repl@I2 LHS=-1 G=-2*ln2 D=1 + -8*ln2
+DECISION N9a:N:R7-ln:repl@I2 fails
+VALUE N9a:N:R7-log2:repl@I2 LHS=-1 G=-2*ln2 D=-7
+DECISION N9a:N:R7-log2:repl@I2 fails
+VALUE N9a:N:R8-ln:repl@I2 LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N9a:N:R8-ln:repl@I2 fails
+VALUE N9a:N:R8-log2:repl@I2 LHS=-1 G=-1*ln2 D=-3
+DECISION N9a:N:R8-log2:repl@I2 fails
+VALUE N9a:N:R6-ln:e0@1 LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N9a:N:R6-ln:e0@1 fails
+VALUE N9a:N:R5-ln:e0@1 LHS=0 G=-2*ln2 D=-8*ln2
+DECISION N9a:N:R5-ln:e0@1 fails
+VALUE N9a:N:R5-log2:e0@1 LHS=0 G=-2*ln2 D=-8
+DECISION N9a:N:R5-log2:e0@1 fails
+RULE N9a:N:R5:e0@1 D_b = 4*(-2*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+RULE N9a:N:R6:e0@1 D_b = 4*(-1*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+VALUE N9a:N:R8-b=e^4:e0@1 LHS=1/2 G=-1*ln2 D=-1/2 + -1*ln2
+DECISION N9a:N:R8-b=e^4:e0@1 fails
+VALUE N9a:N:R1-b=e^4:tau2@I2/2 LHS=1/2 G=-1*ln2 D=-1/2 + -1*ln2
+DECISION N9a:N:R1-b=e^4:tau2@I2/2 fails
+VALUE N9a:N:R5-ln:Tr@I2 LHS=-3 G=0 D=3
+DECISION N9a:N:R5-ln:Tr@I2 holds-strict
+VALUE N9a:N:R5-log2:Tr@I2 LHS=-3 G=0 D=3
+DECISION N9a:N:R5-log2:Tr@I2 holds-strict
+VALUE N9a:N:R6-ln:Tr@I2 LHS=-3 G=0 D=3
+DECISION N9a:N:R6-ln:Tr@I2 holds-strict
+VALUE N9a:N:R6-log2:Tr@I2 LHS=-3 G=0 D=3
+DECISION N9a:N:R6-log2:Tr@I2 holds-strict
+VALUE N9a:N:R7-ln:Tr@I2 LHS=-3 G=0 D=3
+DECISION N9a:N:R7-ln:Tr@I2 holds-strict
+VALUE N9a:N:R7-log2:Tr@I2 LHS=-3 G=0 D=3
+DECISION N9a:N:R7-log2:Tr@I2 holds-strict
+VALUE N9a:N:R8-ln:Tr@I2 LHS=-3 G=0 D=3
+DECISION N9a:N:R8-ln:Tr@I2 holds-strict
+VALUE N9a:N:R8-log2:Tr@I2 LHS=-3 G=0 D=3
+DECISION N9a:N:R8-log2:Tr@I2 holds-strict
+
+== N9 (b): variant B''
+VALUE N9b:Bpp:R1-ln:repl@I2/2 LHS=-1 G=-1/2*ln2 D=1 + -2*ln2
+DECISION N9b:Bpp:R1-ln:repl@I2/2 fails
+VALUE N9b:Bpp:R1-log2:repl@I2/2 LHS=-1 G=-1/2*ln2 D=-1
+DECISION N9b:Bpp:R1-log2:repl@I2/2 fails
+VALUE N9b:Bpp:R2-ln:repl@I2/2 LHS=-1 G=-1/2*ln2 D=1 + -2*ln2
+DECISION N9b:Bpp:R2-ln:repl@I2/2 fails
+VALUE N9b:Bpp:R2-log2:repl@I2/2 LHS=-1 G=-1/2*ln2 D=-1
+DECISION N9b:Bpp:R2-log2:repl@I2/2 fails
+VALUE N9b:Bpp:R3-ln:repl@I2/2 LHS=0 G=-1/2*ln2 D=-2*ln2
+DECISION N9b:Bpp:R3-ln:repl@I2/2 fails
+VALUE N9b:Bpp:R3-log2:repl@I2/2 LHS=0 G=-1/2*ln2 D=-2
+DECISION N9b:Bpp:R3-log2:repl@I2/2 fails
+VALUE N9b:Bpp:R4-ln:repl@I2/2 LHS=0 G=-1/2*ln2 D=-2*ln2
+DECISION N9b:Bpp:R4-ln:repl@I2/2 fails
+VALUE N9b:Bpp:R4-log2:repl@I2/2 LHS=0 G=-1/2*ln2 D=-2
+DECISION N9b:Bpp:R4-log2:repl@I2/2 fails
+VALUE N9b:Bpp:R5-ln:repl@I2 LHS=-3 G=-1/2*ln2 D=3 + -2*ln2
+DECISION N9b:Bpp:R5-ln:repl@I2 holds-strict
+VALUE N9b:Bpp:R5-log2:repl@I2 LHS=-3 G=-1/2*ln2 D=1
+DECISION N9b:Bpp:R5-log2:repl@I2 holds-strict
+VALUE N9b:Bpp:R6-ln:repl@I2 LHS=-3 G=-1/2*ln2 D=3 + -2*ln2
+DECISION N9b:Bpp:R6-ln:repl@I2 holds-strict
+VALUE N9b:Bpp:R6-log2:repl@I2 LHS=-3 G=-1/2*ln2 D=1
+DECISION N9b:Bpp:R6-log2:repl@I2 holds-strict
+VALUE N9b:Bpp:R7-ln:repl@I2 LHS=-1 G=-1/2*ln2 D=1 + -2*ln2
+DECISION N9b:Bpp:R7-ln:repl@I2 fails
+VALUE N9b:Bpp:R7-log2:repl@I2 LHS=-1 G=-1/2*ln2 D=-1
+DECISION N9b:Bpp:R7-log2:repl@I2 fails
+VALUE N9b:Bpp:R8-ln:repl@I2 LHS=-1 G=-1/2*ln2 D=1 + -2*ln2
+DECISION N9b:Bpp:R8-ln:repl@I2 fails
+VALUE N9b:Bpp:R8-log2:repl@I2 LHS=-1 G=-1/2*ln2 D=-1
+DECISION N9b:Bpp:R8-log2:repl@I2 fails
+VALUE N9b:Bpp:R5-ln:tau2@I2 LHS=0 G=-1/2*ln2 D=-2*ln2
+DECISION N9b:Bpp:R5-ln:tau2@I2 fails
+VALUE N9b:Bpp:R5-log2:tau2@I2 LHS=0 G=-1/2*ln2 D=-2
+DECISION N9b:Bpp:R5-log2:tau2@I2 fails
+RULE N9b:Bpp:R5:tau2@I2 D_b = 4*(-1/2*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+VALUE N9b:Bpp:R5-ln:unif11@1 LHS=10/11 G=1/11*ln11 D=-10/11 + 4/11*ln11
+DECISION N9b:Bpp:R5-ln:unif11@1 fails
+VALUE N9b:Bpp:R5-log2:unif18@1 LHS=17/18 G=1/18*ln2 + 1/9*ln3 D=(-13/18*ln2 + 4/9*ln3)/(1*ln2)
+DECISION N9b:Bpp:R5-log2:unif18@1 fails
+VALUE N9b:Bpp:R5-ln:unif10@1 LHS=9/10 G=1/10*ln2 + 1/10*ln5 D=-9/10 + 2/5*ln2 + 2/5*ln5
+DECISION N9b:Bpp:R5-ln:unif10@1 holds-strict
+VALUE N9b:Bpp:R5-log2:unif17@1 LHS=16/17 G=1/17*ln17 D=(-16/17*ln2 + 4/17*ln17)/(1*ln2)
+DECISION N9b:Bpp:R5-log2:unif17@1 holds-strict
+VALUE N9b:Bpp:R6-ln:tau2@I2 LHS=0 G=-1/2*ln2 D=-2*ln2
+DECISION N9b:Bpp:R6-ln:tau2@I2 fails
+VALUE N9b:Bpp:R6-log2:tau2@I2 LHS=0 G=-1/2*ln2 D=-2
+DECISION N9b:Bpp:R6-log2:tau2@I2 fails
+RULE N9b:Bpp:R6:tau2@I2 D_b = 4*(-1/2*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+VALUE N9b:Bpp:R6-ln:unif11@1 LHS=10/11 G=1/11*ln11 D=-10/11 + 4/11*ln11
+DECISION N9b:Bpp:R6-ln:unif11@1 fails
+VALUE N9b:Bpp:R6-log2:unif18@1 LHS=17/18 G=1/18*ln2 + 1/9*ln3 D=(-13/18*ln2 + 4/9*ln3)/(1*ln2)
+DECISION N9b:Bpp:R6-log2:unif18@1 fails
+VALUE N9b:Bpp:R6-ln:unif10@1 LHS=9/10 G=1/10*ln2 + 1/10*ln5 D=-9/10 + 2/5*ln2 + 2/5*ln5
+DECISION N9b:Bpp:R6-ln:unif10@1 holds-strict
+VALUE N9b:Bpp:R6-log2:unif17@1 LHS=16/17 G=1/17*ln17 D=(-16/17*ln2 + 4/17*ln17)/(1*ln2)
+DECISION N9b:Bpp:R6-log2:unif17@1 holds-strict
+RULE N9b:Bpp:R5:unif11@1 D_b = 4*(1/11*ln11)/ln b - (10/11); LHS>0, Lstar=2/5*ln11>0: D_b<0 iff ln b>Lstar; D_b=0 iff ln b=Lstar
+RULE N9b:Bpp:R5:unif18@1 D_b = 4*(1/18*ln2 + 1/9*ln3)/ln b - (17/18); LHS>0, Lstar=4/17*ln2 + 8/17*ln3>0: D_b<0 iff ln b>Lstar; D_b=0 iff ln b=Lstar
+
+== N9 (c): variant B'''
+VALUE N9c:Bppp:R1-ln:repl@I2/2 LHS=-1 G=-2*ln2 D=1 + -8*ln2
+DECISION N9c:Bppp:R1-ln:repl@I2/2 fails
+VALUE N9c:Bppp:R1-log2:repl@I2/2 LHS=-1 G=-2*ln2 D=-7
+DECISION N9c:Bppp:R1-log2:repl@I2/2 fails
+VALUE N9c:Bppp:R2-ln:repl@I2/2 LHS=-1 G=-2*ln2 D=1 + -8*ln2
+DECISION N9c:Bppp:R2-ln:repl@I2/2 fails
+VALUE N9c:Bppp:R2-log2:repl@I2/2 LHS=-1 G=-2*ln2 D=-7
+DECISION N9c:Bppp:R2-log2:repl@I2/2 fails
+VALUE N9c:Bppp:R3-ln:repl@I2/2 LHS=0 G=-2*ln2 D=-8*ln2
+DECISION N9c:Bppp:R3-ln:repl@I2/2 fails
+VALUE N9c:Bppp:R3-log2:repl@I2/2 LHS=0 G=-2*ln2 D=-8
+DECISION N9c:Bppp:R3-log2:repl@I2/2 fails
+VALUE N9c:Bppp:R4-ln:repl@I2/2 LHS=0 G=-2*ln2 D=-8*ln2
+DECISION N9c:Bppp:R4-ln:repl@I2/2 fails
+VALUE N9c:Bppp:R4-log2:repl@I2/2 LHS=0 G=-2*ln2 D=-8
+DECISION N9c:Bppp:R4-log2:repl@I2/2 fails
+VALUE N9c:Bppp:R5-ln:repl@I2 LHS=-3 G=-2*ln2 D=3 + -8*ln2
+DECISION N9c:Bppp:R5-ln:repl@I2 fails
+VALUE N9c:Bppp:R5-log2:repl@I2 LHS=-3 G=-2*ln2 D=-5
+DECISION N9c:Bppp:R5-log2:repl@I2 fails
+VALUE N9c:Bppp:R6-ln:repl@I2 LHS=-3 G=-2*ln2 D=3 + -8*ln2
+DECISION N9c:Bppp:R6-ln:repl@I2 fails
+VALUE N9c:Bppp:R6-log2:repl@I2 LHS=-3 G=-2*ln2 D=-5
+DECISION N9c:Bppp:R6-log2:repl@I2 fails
+VALUE N9c:Bppp:R7-ln:repl@I2 LHS=-1 G=-2*ln2 D=1 + -8*ln2
+DECISION N9c:Bppp:R7-ln:repl@I2 fails
+VALUE N9c:Bppp:R7-log2:repl@I2 LHS=-1 G=-2*ln2 D=-7
+DECISION N9c:Bppp:R7-log2:repl@I2 fails
+VALUE N9c:Bppp:R8-ln:repl@I2 LHS=-1 G=-2*ln2 D=1 + -8*ln2
+DECISION N9c:Bppp:R8-ln:repl@I2 fails
+VALUE N9c:Bppp:R8-log2:repl@I2 LHS=-1 G=-2*ln2 D=-7
+DECISION N9c:Bppp:R8-log2:repl@I2 fails
+
+== N9 (d): R6, (S-tau), convention F
+VALUE N9d:F:R6-b=2^8:tau3@3/2P2 LHS=1/3 G=-1*ln2 + 1*ln3 D=(-20/3*ln2 + 4*ln3)/(8*ln2)
+DECISION N9d:F:R6-b=2^8:tau3@3/2P2 fails
+VALUE N9d:F:R6-b=2^7:tau3@3/2P2 LHS=1/3 G=-1*ln2 + 1*ln3 D=(-19/3*ln2 + 4*ln3)/(7*ln2)
+DECISION N9d:F:R6-b=2^7:tau3@3/2P2 holds-strict
+VALUE N9d:F:R6-b=e^4:tau3@3/2P2 LHS=1/3 G=-1*ln2 + 1*ln3 D=-1/3 + -1*ln2 + 1*ln3
+DECISION N9d:F:R6-b=e^4:tau3@3/2P2 holds-strict
+RULE N9d:F:R6:tau3@3/2P2 D_b = 4*(-1*ln2 + 1*ln3)/ln b - (1/3); LHS>0, Lstar=-12*ln2 + 12*ln3>0: D_b<0 iff ln b>Lstar; D_b=0 iff ln b=Lstar; b*=exp(Lstar)=531441/4096
+VALUE N9d:F:R6-b=100:tau4@4/3P3 LHS=1/4 G=2*ln2 + -1*ln3 D=(15/2*ln2 + -4*ln3 + -1/2*ln5)/(2*ln2 + 2*ln5)
+DECISION N9d:F:R6-b=100:tau4@4/3P3 fails
+VALUE N9d:F:R6-b=e^4:tau4@4/3P3 LHS=1/4 G=2*ln2 + -1*ln3 D=-1/4 + 2*ln2 + -1*ln3
+DECISION N9d:F:R6-b=e^4:tau4@4/3P3 holds-strict
+RULE N9d:F:R6:tau4@4/3P3 D_b = 4*(2*ln2 + -1*ln3)/ln b - (1/4); LHS>0, Lstar=32*ln2 + -16*ln3>0: D_b<0 iff ln b>Lstar; D_b=0 iff ln b=Lstar; b*=exp(Lstar)=4294967296/43046721
+
+== N9 (e): R5, (S-tau), convention F, X -> X (x) I2
+VALUE N9e:F:R5-ln:xI2_2@2E00 LHS=-3 G=-2*ln2 D=3 + -8*ln2
+DECISION N9e:F:R5-ln:xI2_2@2E00 fails
+VALUE N9e:F:R5-log2:xI2_2@2E00 LHS=-3 G=-2*ln2 D=-5
+DECISION N9e:F:R5-log2:xI2_2@2E00 fails
+VALUE N9e:F:R5-b=2^4:xI2_4@4E00 LHS=-7 G=-8*ln2 D=-1
+DECISION N9e:F:R5-b=2^4:xI2_4@4E00 fails
+VALUE N9e:F:R5-b=2^8:xI2_16@16E00 LHS=-31 G=-64*ln2 D=-1
+DECISION N9e:F:R5-b=2^8:xI2_16@16E00 fails
+RULE N9e:F:R5:xI2_2@2E00 D_b = 4*(-2*ln2)/ln b - (-3); LHS<0, Lstar=8/3*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+RULE N9e:F:R5:xI2_4@4E00 D_b = 4*(-8*ln2)/ln b - (-7); LHS<0, Lstar=32/7*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+RULE N9e:F:R5:xI2_16@16E00 D_b = 4*(-64*ln2)/ln b - (-31); LHS<0, Lstar=256/31*ln2>0: D_b<0 iff ln b<Lstar; D_b=0 iff ln b=Lstar
+VALUE N9e:F:R6-ln:xI2_2@2E00 LHS=-3 G=0 D=3
+DECISION N9e:F:R6-ln:xI2_2@2E00 holds-strict
+VALUE N9e:F:R6-log2:xI2_2@2E00 LHS=-3 G=0 D=3
+DECISION N9e:F:R6-log2:xI2_2@2E00 holds-strict
+
+== N9 (f): spectral norm, variants B, B', B'', B''' (N supplementary)
+VALUE N9f:B:S(Tr,Tr)-ln:repl@I2/2 LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N9f:B:S(Tr,Tr)-ln:repl@I2/2 fails
+VALUE N9f:B:S(Tr,Tr)-log2:repl@I2/2 LHS=-1 G=-1*ln2 D=-3
+DECISION N9f:B:S(Tr,Tr)-log2:repl@I2/2 fails
+VALUE N9f:B:S(Tr,tau)-ln:repl@I2/2 LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N9f:B:S(Tr,tau)-ln:repl@I2/2 fails
+VALUE N9f:B:S(Tr,tau)-log2:repl@I2/2 LHS=-1 G=-1*ln2 D=-3
+DECISION N9f:B:S(Tr,tau)-log2:repl@I2/2 fails
+VALUE N9f:B:S(tau,Tr)-log2:repl@I2 LHS=-3 G=-1*ln2 D=-1
+DECISION N9f:B:S(tau,Tr)-log2:repl@I2 fails
+VALUE N9f:B:S(tau,Tr)-ln:repl@I2 LHS=-3 G=-1*ln2 D=3 + -4*ln2
+DECISION N9f:B:S(tau,Tr)-ln:repl@I2 holds-strict
+VALUE N9f:B:S(tau,Tr)-ln:replP2@I3 LHS=-5/4 G=1*ln2 + -1*ln3 D=5/4 + 4*ln2 + -4*ln3
+DECISION N9f:B:S(tau,Tr)-ln:replP2@I3 fails
+VALUE N9f:B:S(tau,Tr)-log2:replP2@I3 LHS=-5/4 G=1*ln2 + -1*ln3 D=(21/4*ln2 + -4*ln3)/(1*ln2)
+DECISION N9f:B:S(tau,Tr)-log2:replP2@I3 fails
+VALUE N9f:B:S(tau,tau)-log2:repl@I2 LHS=-3 G=-1*ln2 D=-1
+DECISION N9f:B:S(tau,tau)-log2:repl@I2 fails
+VALUE N9f:B:S(tau,tau)-ln:repl@I2 LHS=-3 G=-1*ln2 D=3 + -4*ln2
+DECISION N9f:B:S(tau,tau)-ln:repl@I2 holds-strict
+VALUE N9f:B:S(tau,tau)-ln:replP2@I3 LHS=-5/4 G=1*ln2 + -1*ln3 D=5/4 + 4*ln2 + -4*ln3
+DECISION N9f:B:S(tau,tau)-ln:replP2@I3 fails
+VALUE N9f:B:S(tau,tau)-log2:replP2@I3 LHS=-5/4 G=1*ln2 + -1*ln3 D=(21/4*ln2 + -4*ln3)/(1*ln2)
+DECISION N9f:B:S(tau,tau)-log2:replP2@I3 fails
+VALUE N9f:Bp:S(Tr,Tr)-ln:repl@I2/2 LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N9f:Bp:S(Tr,Tr)-ln:repl@I2/2 fails
+VALUE N9f:Bp:S(Tr,Tr)-log2:repl@I2/2 LHS=-1 G=-1*ln2 D=-3
+DECISION N9f:Bp:S(Tr,Tr)-log2:repl@I2/2 fails
+VALUE N9f:Bp:S(Tr,tau)-ln:repl@I2/2 LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N9f:Bp:S(Tr,tau)-ln:repl@I2/2 fails
+VALUE N9f:Bp:S(Tr,tau)-log2:repl@I2/2 LHS=-1 G=-1*ln2 D=-3
+DECISION N9f:Bp:S(Tr,tau)-log2:repl@I2/2 fails
+VALUE N9f:Bp:S(tau,Tr)-log2:repl@I2 LHS=-3 G=-1*ln2 D=-1
+DECISION N9f:Bp:S(tau,Tr)-log2:repl@I2 fails
+VALUE N9f:Bp:S(tau,Tr)-ln:repl@I2 LHS=-3 G=-1*ln2 D=3 + -4*ln2
+DECISION N9f:Bp:S(tau,Tr)-ln:repl@I2 holds-strict
+VALUE N9f:Bp:S(tau,Tr)-ln:replP2@I3 LHS=-5/4 G=1*ln2 + -1*ln3 D=5/4 + 4*ln2 + -4*ln3
+DECISION N9f:Bp:S(tau,Tr)-ln:replP2@I3 fails
+VALUE N9f:Bp:S(tau,Tr)-log2:replP2@I3 LHS=-5/4 G=1*ln2 + -1*ln3 D=(21/4*ln2 + -4*ln3)/(1*ln2)
+DECISION N9f:Bp:S(tau,Tr)-log2:replP2@I3 fails
+VALUE N9f:Bp:S(tau,tau)-log2:repl@I2 LHS=-3 G=-1*ln2 D=-1
+DECISION N9f:Bp:S(tau,tau)-log2:repl@I2 fails
+VALUE N9f:Bp:S(tau,tau)-ln:repl@I2 LHS=-3 G=-1*ln2 D=3 + -4*ln2
+DECISION N9f:Bp:S(tau,tau)-ln:repl@I2 holds-strict
+VALUE N9f:Bp:S(tau,tau)-ln:replP2@I3 LHS=-5/4 G=1*ln2 + -1*ln3 D=5/4 + 4*ln2 + -4*ln3
+DECISION N9f:Bp:S(tau,tau)-ln:replP2@I3 fails
+VALUE N9f:Bp:S(tau,tau)-log2:replP2@I3 LHS=-5/4 G=1*ln2 + -1*ln3 D=(21/4*ln2 + -4*ln3)/(1*ln2)
+DECISION N9f:Bp:S(tau,tau)-log2:replP2@I3 fails
+VALUE N9f:Bppp:S(Tr,Tr)-ln:repl@I2/2 LHS=-1 G=-2*ln2 D=1 + -8*ln2
+DECISION N9f:Bppp:S(Tr,Tr)-ln:repl@I2/2 fails
+VALUE N9f:Bppp:S(Tr,Tr)-log2:repl@I2/2 LHS=-1 G=-2*ln2 D=-7
+DECISION N9f:Bppp:S(Tr,Tr)-log2:repl@I2/2 fails
+VALUE N9f:Bppp:S(Tr,tau)-ln:repl@I2/2 LHS=-1 G=-2*ln2 D=1 + -8*ln2
+DECISION N9f:Bppp:S(Tr,tau)-ln:repl@I2/2 fails
+VALUE N9f:Bppp:S(Tr,tau)-log2:repl@I2/2 LHS=-1 G=-2*ln2 D=-7
+DECISION N9f:Bppp:S(Tr,tau)-log2:repl@I2/2 fails
+VALUE N9f:Bppp:S(tau,Tr)-ln:repl@I2 LHS=-3 G=-2*ln2 D=3 + -8*ln2
+DECISION N9f:Bppp:S(tau,Tr)-ln:repl@I2 fails
+VALUE N9f:Bppp:S(tau,Tr)-log2:repl@I2 LHS=-3 G=-2*ln2 D=-5
+DECISION N9f:Bppp:S(tau,Tr)-log2:repl@I2 fails
+VALUE N9f:Bppp:S(tau,tau)-ln:repl@I2 LHS=-3 G=-2*ln2 D=3 + -8*ln2
+DECISION N9f:Bppp:S(tau,tau)-ln:repl@I2 fails
+VALUE N9f:Bppp:S(tau,tau)-log2:repl@I2 LHS=-3 G=-2*ln2 D=-5
+DECISION N9f:Bppp:S(tau,tau)-log2:repl@I2 fails
+VALUE N9f:Bpp:S(Tr,Tr)-ln:repl@I2/2 LHS=-1 G=-1/2*ln2 D=1 + -2*ln2
+DECISION N9f:Bpp:S(Tr,Tr)-ln:repl@I2/2 fails
+VALUE N9f:Bpp:S(Tr,Tr)-log2:repl@I2/2 LHS=-1 G=-1/2*ln2 D=-1
+DECISION N9f:Bpp:S(Tr,Tr)-log2:repl@I2/2 fails
+VALUE N9f:Bpp:S(Tr,tau)-ln:repl@I2/2 LHS=-1 G=-1/2*ln2 D=1 + -2*ln2
+DECISION N9f:Bpp:S(Tr,tau)-ln:repl@I2/2 fails
+VALUE N9f:Bpp:S(Tr,tau)-log2:repl@I2/2 LHS=-1 G=-1/2*ln2 D=-1
+DECISION N9f:Bpp:S(Tr,tau)-log2:repl@I2/2 fails
+VALUE N9f:Bpp:S(tau,Tr)-ln:dep11@11E00 LHS=10/11 G=1/11*ln11 D=-10/11 + 4/11*ln11
+DECISION N9f:Bpp:S(tau,Tr)-ln:dep11@11E00 fails
+VALUE N9f:Bpp:S(tau,Tr)-log2:dep18@18E00 LHS=17/18 G=1/18*ln2 + 1/9*ln3 D=(-13/18*ln2 + 4/9*ln3)/(1*ln2)
+DECISION N9f:Bpp:S(tau,Tr)-log2:dep18@18E00 fails
+VALUE N9f:Bpp:S(tau,Tr)-ln:replP2@I3 LHS=-5/4 G=1/3*ln2 + -1/3*ln3 D=5/4 + 4/3*ln2 + -4/3*ln3
+DECISION N9f:Bpp:S(tau,Tr)-ln:replP2@I3 holds-strict
+VALUE N9f:Bpp:S(tau,Tr)-ln:repl@I2 LHS=-3 G=-1/2*ln2 D=3 + -2*ln2
+DECISION N9f:Bpp:S(tau,Tr)-ln:repl@I2 holds-strict
+VALUE N9f:Bpp:S(tau,Tr)-log2:repl@I2 LHS=-3 G=-1/2*ln2 D=1
+DECISION N9f:Bpp:S(tau,Tr)-log2:repl@I2 holds-strict
+VALUE N9f:Bpp:S(tau,tau)-ln:dep11@11E00 LHS=10/11 G=1/11*ln11 D=-10/11 + 4/11*ln11
+DECISION N9f:Bpp:S(tau,tau)-ln:dep11@11E00 fails
+VALUE N9f:Bpp:S(tau,tau)-log2:dep18@18E00 LHS=17/18 G=1/18*ln2 + 1/9*ln3 D=(-13/18*ln2 + 4/9*ln3)/(1*ln2)
+DECISION N9f:Bpp:S(tau,tau)-log2:dep18@18E00 fails
+VALUE N9f:Bpp:S(tau,tau)-ln:replP2@I3 LHS=-5/4 G=1/3*ln2 + -1/3*ln3 D=5/4 + 4/3*ln2 + -4/3*ln3
+DECISION N9f:Bpp:S(tau,tau)-ln:replP2@I3 holds-strict
+VALUE N9f:Bpp:S(tau,tau)-ln:repl@I2 LHS=-3 G=-1/2*ln2 D=3 + -2*ln2
+DECISION N9f:Bpp:S(tau,tau)-ln:repl@I2 holds-strict
+VALUE N9f:Bpp:S(tau,tau)-log2:repl@I2 LHS=-3 G=-1/2*ln2 D=1
+DECISION N9f:Bpp:S(tau,tau)-log2:repl@I2 holds-strict
+VALUE N9f:N:S(Tr,Tr)-ln:repl@I2/2 LHS=-1 G=-1*ln2 D=1 + -4*ln2
+DECISION N9f:N:S(Tr,Tr)-ln:repl@I2/2 fails
+VALUE N9f:N:S(Tr,Tr)-log2:repl@I2/2 LHS=-1 G=-1*ln2 D=-3
+DECISION N9f:N:S(Tr,Tr)-log2:repl@I2/2 fails
+VALUE N9f:N:S(Tr,tau)-ln:repl@I2/2 LHS=-1 G=-1/2*ln2 D=1 + -2*ln2
+DECISION N9f:N:S(Tr,tau)-ln:repl@I2/2 fails
+VALUE N9f:N:S(Tr,tau)-log2:repl@I2/2 LHS=-1 G=-1/2*ln2 D=-1
+DECISION N9f:N:S(Tr,tau)-log2:repl@I2/2 fails
+VALUE N9f:N:S(tau,Tr)-ln:repl@I2 LHS=-3 G=-2*ln2 D=3 + -8*ln2
+DECISION N9f:N:S(tau,Tr)-ln:repl@I2 fails
+VALUE N9f:N:S(tau,Tr)-log2:repl@I2 LHS=-3 G=-2*ln2 D=-5
+DECISION N9f:N:S(tau,Tr)-log2:repl@I2 fails
+VALUE N9f:N:S(tau,tau)-ln:replP2@I3 LHS=-5/4 G=1*ln2 + -1*ln3 D=5/4 + 4*ln2 + -4*ln3
+DECISION N9f:N:S(tau,tau)-ln:replP2@I3 fails
+VALUE N9f:N:S(tau,tau)-log2:replP2@I3 LHS=-5/4 G=1*ln2 + -1*ln3 D=(21/4*ln2 + -4*ln3)/(1*ln2)
+DECISION N9f:N:S(tau,tau)-log2:replP2@I3 fails
+
+== N9 (g): finite witnesses of Proposition 7.3
+VALUE N9g:B:R5-ln:tau2@I2 LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N9g:B:R5-ln:tau2@I2 fails
+VALUE N9g:B:R5-log2:tau2@I2 LHS=0 G=-1*ln2 D=-4
+DECISION N9g:B:R5-log2:tau2@I2 fails
+RULE N9g:B:R5:tau2@I2 D_b = 4*(-1*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+VALUE N9g:B:R5-b=2^8:unif2@1 LHS=1/2 G=1*ln2 D=0
+DECISION N9g:B:R5-b=2^8:unif2@1 holds-equal
+VALUE N9g:B:R5-b=2^9:unif2@1 LHS=1/2 G=1*ln2 D=-1/18
+DECISION N9g:B:R5-b=2^9:unif2@1 fails
+RULE N9g:B:R5:unif2@1 D_b = 4*(1*ln2)/ln b - (1/2); LHS>0, Lstar=8*ln2>0: D_b<0 iff ln b>Lstar; D_b=0 iff ln b=Lstar; b*=exp(Lstar)=256
+VALUE N9g:B:R6-ln:tau2@I2 LHS=0 G=-1*ln2 D=-4*ln2
+DECISION N9g:B:R6-ln:tau2@I2 fails
+VALUE N9g:B:R6-log2:tau2@I2 LHS=0 G=-1*ln2 D=-4
+DECISION N9g:B:R6-log2:tau2@I2 fails
+RULE N9g:B:R6:tau2@I2 D_b = 4*(-1*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+VALUE N9g:B:R6-b=2^8:unif2@1 LHS=1/2 G=1*ln2 D=0
+DECISION N9g:B:R6-b=2^8:unif2@1 holds-equal
+VALUE N9g:B:R6-b=2^9:unif2@1 LHS=1/2 G=1*ln2 D=-1/18
+DECISION N9g:B:R6-b=2^9:unif2@1 fails
+RULE N9g:B:R6:unif2@1 D_b = 4*(1*ln2)/ln b - (1/2); LHS>0, Lstar=8*ln2>0: D_b<0 iff ln b>Lstar; D_b=0 iff ln b=Lstar; b*=exp(Lstar)=256
+VALUE N9g:B:R7-b=e^4:e0@1 LHS=1/2 G=0 D=-1/2
+DECISION N9g:B:R7-b=e^4:e0@1 fails
+RULE N9g:B:R7:e0@1 D_b = 4*(0)/ln b - (1/2); LHS>0, Lstar=0<=0: D_b<0 for every b>1
+VALUE N9g:B:R8-b=e^4:e0@1 LHS=1/2 G=0 D=-1/2
+DECISION N9g:B:R8-b=e^4:e0@1 fails
+RULE N9g:B:R8:e0@1 D_b = 4*(0)/ln b - (1/2); LHS>0, Lstar=0<=0: D_b<0 for every b>1
+VALUE N9g:Bp:R1-b=e^4:e0@1 LHS=0 G=-1*ln2 D=-1*ln2
+DECISION N9g:Bp:R1-b=e^4:e0@1 fails
+RULE N9g:Bp:R1:e0@1 D_b = 4*(-1*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+VALUE N9g:Bp:R1-b=e^4:tau2@I2/2 LHS=1/2 G=0 D=-1/2
+DECISION N9g:Bp:R1-b=e^4:tau2@I2/2 fails
+RULE N9g:Bp:R1:tau2@I2/2 D_b = 4*(0)/ln b - (1/2); LHS>0, Lstar=0<=0: D_b<0 for every b>1
+VALUE N9g:Bp:R2-b=e^4:e0@1 LHS=0 G=-1*ln2 D=-1*ln2
+DECISION N9g:Bp:R2-b=e^4:e0@1 fails
+RULE N9g:Bp:R2:e0@1 D_b = 4*(-1*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+VALUE N9g:Bp:R2-b=e^4:tau2@I2/2 LHS=1/2 G=0 D=-1/2
+DECISION N9g:Bp:R2-b=e^4:tau2@I2/2 fails
+RULE N9g:Bp:R2:tau2@I2/2 D_b = 4*(0)/ln b - (1/2); LHS>0, Lstar=0<=0: D_b<0 for every b>1
+VALUE N9g:Bppp:R5-ln:e0@1 LHS=0 G=-2*ln2 D=-8*ln2
+DECISION N9g:Bppp:R5-ln:e0@1 fails
+VALUE N9g:Bppp:R5-log2:e0@1 LHS=0 G=-2*ln2 D=-8
+DECISION N9g:Bppp:R5-log2:e0@1 fails
+RULE N9g:Bppp:R5:e0@1 D_b = 4*(-2*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+VALUE N9g:Bppp:R6-ln:e0@1 LHS=0 G=-2*ln2 D=-8*ln2
+DECISION N9g:Bppp:R6-ln:e0@1 fails
+VALUE N9g:Bppp:R6-log2:e0@1 LHS=0 G=-2*ln2 D=-8
+DECISION N9g:Bppp:R6-log2:e0@1 fails
+RULE N9g:Bppp:R6:e0@1 D_b = 4*(-2*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+VALUE N9g:B:R1-b=e^4:tau2@I2/2 LHS=1/2 G=-1*ln2 D=-1/2 + -1*ln2
+DECISION N9g:B:R1-b=e^4:tau2@I2/2 fails
+VALUE N9g:B:R2-b=e^4:tau2@I2/2 LHS=1/2 G=-1*ln2 D=-1/2 + -1*ln2
+DECISION N9g:B:R2-b=e^4:tau2@I2/2 fails
+VALUE N9g:B:R7-b=e^4:tau2@I2 LHS=0 G=-1*ln2 D=-1*ln2
+DECISION N9g:B:R7-b=e^4:tau2@I2 fails
+VALUE N9g:Bp:R7-b=e^4:e0@1 LHS=1/2 G=-1*ln2 D=-1/2 + -1*ln2
+DECISION N9g:Bp:R7-b=e^4:e0@1 fails
+VALUE N9g:B:R8-b=e^4:tau2@I2 LHS=0 G=-1*ln2 D=-1*ln2
+DECISION N9g:B:R8-b=e^4:tau2@I2 fails
+VALUE N9g:Bp:R8-b=e^4:e0@1 LHS=1/2 G=-1*ln2 D=-1/2 + -1*ln2
+DECISION N9g:Bp:R8-b=e^4:e0@1 fails
+RULE N9g:Bp:R5:e0@1 D_b = 4*(-1*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+RULE N9g:Bp:R6:e0@1 D_b = 4*(-1*ln2)/ln b - (0); LHS=0, G<0: D_b<0 for every b>1
+
+== optional: Remark 3.2 pair (T: M3 -> M2, phi = 3E00), R6-ln, B'' and B'''
+VALUE N9r:Bpp:R6-ln:repl32@3E00 LHS=-2 G=0 D=2
+DECISION N9r:Bpp:R6-ln:repl32@3E00 holds-strict
+VALUE N9r:Bppp:R6-ln:repl32@3E00 LHS=-2 G=-2*ln2 + 3*ln3 D=2 + -8*ln2 + 12*ln3
+DECISION N9r:Bppp:R6-ln:repl32@3E00 holds-strict
+
+== Scalar facts (exact integers / rationals; e enclosed by its series)
+FACT ln11<5/2 true   [11^2 < e_lo^5 < e^5]
+FACT ln10>9/4 true   [e^9 < e_hi^9 < 10^4]
+FACT 18^4<2^17 true   [integers]
+FACT 17^4>2^16 true   [integers]
+FACT (3/2)^3<2^2 true   [rationals]
+FACT (3/2)^12>2^7 true   [rationals]
+FACT 4^16<100*3^16 true   [integers]
+FACT ln(3/2)>5/16 true   [e^5 < e_hi^5 < (3/2)^16]
+FACT ln(3/2)>1/3 true   [e < e_hi < (3/2)^3]
+FACT ln(4/3)>1/4 true   [e < e_hi < (4/3)^4]
+FACT ln2>3/8 true   [e^3 < e_hi^3 < 2^8]
+FACT ln2<3/2 true   [2^2 < e_lo^3 < e^3]
+
+all values and decisions equal the claims of PROOF.md section 9 item N9
+PASS
