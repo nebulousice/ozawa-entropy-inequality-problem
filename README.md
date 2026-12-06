@@ -12,7 +12,7 @@ Disclosure: Human researcher assisted by AI systems during search, proof draftin
   - (5)(ii), version 1: 6 rounds, 2026-11-28 to 2026-11-29. Major issues in rounds 1, 2, 3 and 5, resolved. Round 6: line-by-line referee 1 minor, third referee 1 minor, adversarial referee 3 minor, 0 major, no mathematical error.
   - In both, the last round's minor items were fixed and the fixes checked item by item (review rule: a round with no major issue passes once its fixes are verified).
 
-DOI: [10.5281/zenodo.24636172](https://doi.org/10.5281/zenodo.24636172)
+DOI: [10.5281/zenodo.24636171](https://doi.org/10.5281/zenodo.24636171)
 
 ## Summary
 

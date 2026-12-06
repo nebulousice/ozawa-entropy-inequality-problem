@@ -58,7 +58,7 @@
 
 \title[Ozawa's questions (5)(\lowercase{I}) and (5)(\lowercase{II}), OWR 22/2018]{Ozawa's questions (5)(\lowercase{I}) and (5)(\lowercase{II}) from Oberwolfach Report 22/2018}
 \author{Sukhraj Sachdeva}
-\date{2026-11-29}
+\date{2026-11-29; priority statement and concept DOI added 2026-12-06}
 \subjclass[2020]{Primary 81P45; Secondary 94A17, 47A63, 15A45, 81P47}
 \keywords{von Neumann entropy, quantum Jensen--Shannon divergence, completely positive trace-preserving maps, entropy gain, operator inequalities, Lean~4, formal verification}
 
@@ -78,7 +78,7 @@ Disclosure: Human researcher assisted by AI systems during search, proof draftin
 
 \maketitle
 
-\noindent DOI: \href{https://doi.org/10.5281/zenodo.24636172}{10.5281/zenodo.24636172}\par\medskip
+\noindent DOI: \href{https://doi.org/10.5281/zenodo.24636171}{10.5281/zenodo.24636171}\par\medskip
 
 \noindent\textbf{Expert verification required.} Verified so far with Lean~4 and Mathlib (for the statements listed in Section~\ref{sec:formal}), with independent pairs of rigorous computations (Section~\ref{sec:compver}), and with internal review by AI referees on three models (Section~\ref{sec:status}).
 
@@ -140,7 +140,7 @@ The question was posed in \cite{owr18}. Several results in this paper are known,
 \item The other reading of question (5)(i), with the constant \(4\), is a corollary of results of Liu \cite{liu25}, Tops\o{}e \cite{topsoe00} and the Holevo bound \cite{holevo73}; Liu's closed form rests on \cite{tv15,bow19} (Section~\ref{sec:I-credit}).
 \item The chain of Theorem~\ref{thm:II-chain} is an application of known inequalities: a conditional-entropy bound on the Stinespring state and the monotonicity of the Petz--R\'enyi divergence \cite{tomamichel16,petz86}, and the Cauchy--Schwarz inequality, as in Ozawa's step~(19) \cite{ozawa20}. Its dephasing case follows from \cite{zhu17}. The doubly stochastic case of question (5)(ii) with the constant \(2\) follows from the proof of Lemma~2 of \cite{ozawa20}. There the matrix is the transition matrix of a regular graph, a convex combination of permutation matrices; by Birkhoff's theorem the same argument covers every doubly stochastic matrix, which \cite{ozawa20} does not state (Remark~\ref{rem:II-partial}).
 \end{itemize}
-The credit lines are in Section~\ref{sec:credit}.
+To our knowledge, the negative answers to questions (5)(i) and (5)(ii) proved here are the first published answers to these questions. We claim priority and credit for them and for the results listed as ours in Section~\ref{sec:credit}; the known results above are credited to their authors and are not claimed. The credit lines are in Section~\ref{sec:credit}.
 
 \subsection{How each statement is verified}
 Each statement carries a status line. The status words have fixed meanings.
@@ -2656,7 +2656,8 @@ The status words of this paper are those of the review record on 2026-11-29.
 \item Nonnegative entropy gain for unital maps: P.~M.~Alberti and A.~Uhlmann \cite{alberti82}; T.~Ando \cite{ando89} (cited for attribution, not re-read).
 \item Background on entropy gain, read for the search and not the source of any step: F.~Buscemi, S.~Das and M.~M.~Wilde \cite{buscemi16}; S.~Das, S.~Khatri, G.~Siopsis and M.~M.~Wilde \cite{das18}; A.~S.~Holevo \cite{holevo10}.
 \end{itemize}
-\item \emph{Search record.} Searches on 2026-11-27, 2026-11-28 and 2026-11-29 found no published answer to item (5)(i) or to item (5)(ii), and no other work on them. In the sources read, the composite bound of Theorem~\ref{thm:II-chain} stated through \(T(\varphi^{1/2})\), its corollary for unital maps (Corollary~\ref{cor:II-gainpos}), and the statement on the constant (Theorem~\ref{thm:II-constant}) were not found. This is a statement about those sources only. Some sources were not reached; they are listed in the search records, which are not distributed with this paper.
+\item \emph{Search record.} Searches on 2026-11-27, 2026-11-28 and 2026-11-29 found no published answer to item (5)(i) or to item (5)(ii), and no other work on them. In the sources read, the composite bound of Theorem~\ref{thm:II-chain} stated through \(T(\varphi^{1/2})\), its corollary for unital maps (Corollary~\ref{cor:II-gainpos}), and the statement on the constant (Theorem~\ref{thm:II-constant}) were not found. This is a statement about those sources only. Some sources were not reached; they are listed in the search records, which are not distributed with this paper. A repeat search on 2026-12-06, including code repositories, found no earlier answer to either item.
+\item \emph{Priority.} To our knowledge, the negative answers to items (5)(i) and (5)(ii) in this paper are the first published answers. We claim priority and credit for them and for the work listed in item~(2); the results listed in item~(3) are credited to their authors.
 \item \emph{Public record.} An earlier text of the work on item (5)(i), written before the internal review, was public at \url{https://github.com/nebulousice/ozawa-entropy-inequality-problem} from 2026-11-27 (commit \texttt{5ecb9e8}, pushed 2026-11-27T19:08:59Z). This combined paper, including item (5)(ii), replaced it there on 2026-11-29.
 \item \emph{Disclosure.} Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed.
 \item \emph{Review status.} \textbf{Expert verification required.} Verified so far with Lean~4 and Mathlib, with the independent certificates, and with internal review by AI referees, as listed in Section~\ref{sec:status}. Lean checks the negative answer to item (5)(i) and its two witnesses, and, for item (5)(ii), the negative verdicts at \(d=2\) under convention~F and the depolarizing thresholds under R2. Theorem~\ref{thm:II-chain}, Theorem~\ref{thm:II-constant}, the positive cells and the general-dimension statements are hand proofs that passed the internal review; they are not formalized. On 2026-11-29 the 81-page build of that date was cross-checked by AI models other than the Anthropic Claude models above (Google Gemini and OpenAI ChatGPT). Neither reported a mathematical error; their minor items were checked against the source, and one wording change was made.

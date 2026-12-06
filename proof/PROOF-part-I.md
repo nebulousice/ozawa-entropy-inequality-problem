@@ -985,7 +985,7 @@ There is no weakening otherwise: the constant 8, the condition $A\ge0$ and the d
 
 ## 13. Sources, provenance and credit
 
-No priority or novelty is claimed for anything in this file. Credit lines are those printed in the paper.
+To our knowledge the negative answer to question (5)(i) proved here is the first published answer, and we claim priority and credit for it. Results that are known, or that follow from published results, are marked "not claimed as new" where they appear and are credited to their authors. Credit lines are those printed in the paper.
 
 - **The question** is Narutaka Ozawa's: OWR 22/2018, "Open Problems", item (5)(i), p. 1373 ([DOI](https://doi.org/10.4171/OWR/2018/22)). The statement is taken from [GATE.md](GATE.md) (verbatim extraction of 2026-11-27).
 - **Priority status.** [GATE.md](GATE.md) (2026-11-27) and the re-check [GATE-RECHECK-2026-11-28b.md](GATE-RECHECK-2026-11-28b.md) (verdict PARTIAL-OVERLAP) found no third party that has answered, disproved, claimed or worked on item (5)(i), in any source reached. The sources not reached are listed in the re-check. The overlap is with published inequalities only. Per claim:
